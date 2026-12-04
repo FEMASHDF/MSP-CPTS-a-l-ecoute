@@ -2,7 +2,7 @@
 
 Publication sur GitHub Pages : déposer **tout le contenu de ce dossier** à la racine d'un dépôt, puis activer Pages (Settings > Pages > branche main, dossier racine).
 
-- `index.html` : le site de la démarche (5 étapes, entrées MSP et CPTS, ressources reprises du guide V5).
+- `index.html` : le site de la démarche (6 étapes, entrées MSP et CPTS, ressources reprises du guide V5).
 - `autoevaluation-msp.html` et `autoevaluation-cpts.html` : les formulaires d'auto-évaluation (modèle NeuroParcours), reliés aux formulaires Jotform « Auto-évaluation MSP à l'écoute » (263373569257368) et « Auto-évaluation CPTS à l'écoute » (263373846966373).
 - `fiche-action.html` : la fiche action santé mentale (modèle « Action MSP » du Mois sans tabac) : questionnaire, catalogue, fiche, organisation, évaluation, bilan, Word.
 - `outils/boite-a-outils-equipe.html` : le guide V5, avec sa mise en forme, présenté pour les équipes (étape 3 « Je m'outille », affiché dans le site).

@@ -537,7 +537,8 @@ msp: {
     {id:"m2", t:"Axe « Travail en équipe » · Protocoles pluriprofessionnels", d:"Le protocole santé mentale peut être présenté au titre des protocoles pluriprofessionnels, s'il répond au cahier des charges de l'ACI."},
     {id:"m3", t:"Axe « Travail en équipe » · Concertation pluriprofessionnelle", d:"Les réunions sur des situations de patients en souffrance psychique, avec comptes rendus, entrent dans la concertation pluriprofessionnelle."},
     {id:"m4", t:"Axe « Accès aux soins » · Missions de santé publique", d:"Une action de prévention santé mentale peut être valorisée en mission de santé publique, selon la liste des thèmes en vigueur ou un thème validé par l'ARS."},
-    {id:"m5", t:"Rapport d'activité annuel", d:"Décrire l'action, les professionnels mobilisés et les indicateurs de suivi dans le rapport annuel ACI."}
+    {id:"m6", t:"Axe « Travail en équipe et coordination » · Démarche qualité", d:"Le projet santé mentale (auto-évaluation, plan d'action, suivi d'indicateurs, réajustements en équipe) s'inscrit dans la démarche qualité de la MSP et peut y être valorisé."},
+    {id:"m7", t:"Implication des usagers", d:"Si l'action est co-construite avec des usagers (patients partenaires, comité d'usagers, GEM, pair-aidants), elle peut être valorisée au titre de l'implication des usagers."},
   ]
 },
 cpts: {
@@ -13591,7 +13592,7 @@ VUES.aci = ()=>{ const e=E(), a=D().aci;
   return `<div class="card">
     <div class="eyebrow">Étape 5 · Mon équipe valorise</div>
     <h2>Ce que notre projet peut valoriser dans l'ACI ${e.nom}</h2>
-    <p class="lead">Cochez les éléments pour lesquels l'équipe dispose de preuves, et notez lesquelles (comptes rendus, protocole, fiche action…).</p>
+    <p class="lead">Ce sont les indicateurs valorisables dans le rapport d'activité ACI. Cochez ceux pour lesquels l'équipe dispose de preuves, et notez lesquelles (comptes rendus, protocole, fiche action…).</p>
     ${e.aci.map(x=>`<div class="check"><input type="checkbox" data-chk="${x.id}" ${a.checked[x.id]?"checked":""} id="chk-${x.id}">
       <div style="flex:1"><label for="chk-${x.id}"><b>${x.t}</b><small>${x.d}</small></label>
       ${a.checked[x.id]?`<input class="f" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:6px 10px;margin-top:6px" placeholder="Preuves disponibles" data-k="aci.notes.${x.id}" value="${esc(a.notes[x.id])}">`:""}</div></div>`).join("")}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Valider les graines · Potager et jardin partagé</title>
+<style>
+body{margin:0;background:#fbf7ef;color:#12343b;font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}
+h1{color:#0b5563;margin:0 0 4px}h2{color:#0b5563;font-size:1.2rem}
+.card{background:#fff;border:1px solid #dcd8cc;border-radius:14px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{font-weight:600;font-size:.9rem;display:block}
+input,select,textarea{width:100%;box-sizing:border-box;border:1px solid #dcd8cc;border-radius:8px;padding:7px 9px;font:inherit;margin-top:3px}
+button,.btn{border:1px solid #0b5563;background:#0b5563;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.l{background:#fff;color:#0b5563}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid #dcd8cc;padding:6px;text-align:left;vertical-align:top}
+ol li{margin:4px 0}.muted{color:#56676a;font-size:.9rem}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Valider les graines du potager et du jardin partagé</h1>
+<p class="muted">Page réservée à la FEMAS Hauts-de-France. Les graines plantées par les équipes arrivent dans le formulaire Jotform ; seules celles ajoutées ici apparaissent chez toutes les équipes.</p>
+<div class="card"><h2>Mode d'emploi</h2><ol>
+<li>Ouvrez les graines reçues : <a href="https://eu.jotform.com/inbox/263375925313359" target="_blank" rel="noopener">boîte de réception Jotform ↗</a>.</li>
+<li>Pour chaque graine à publier, recopiez-la ci-dessous (vérifiez qu'aucune information ne permet d'identifier un patient).</li>
+<li>Cliquez sur « Copier le fichier », puis <a id="gh" href="https://github.com/FEMASHDF/MSP-CPTS-a-l-ecoute/edit/main/outils/contributions-potager-jardin.json" target="_blank" rel="noopener">ouvrez le fichier sur GitHub ↗</a>, remplacez tout son contenu par ce que vous avez copié et validez (« Commit changes »). Le potager et le jardin sont à jour en une à deux minutes.</li>
+</ol></div>
+<div class="card"><h2>Ajouter une graine validée</h2>
+<div class="grid">
+<label>Structure<select id="org"><option value="MSP">MSP (potager)</option><option value="CPTS">CPTS (jardin partagé)</option></select></label>
+<label>C'est…<select id="type"><option value="action">une action menée</option><option value="idee">une idée</option></select></label>
+<label>Thème<select id="theme"><option value="reperer">Repérer et orienter</option><option value="prevention">Prévention</option><option value="equipe">Organisation d'équipe</option><option value="partenariat">Partenariats</option></select></label>
+<label>Département<select id="dep"><option>Aisne</option><option>Nord</option><option>Oise</option><option>Pas-de-Calais</option><option>Somme</option></select></label>
+<label>Nom de la structure<input id="nom"></label>
+<label>Date<input id="date" type="date"></label>
+</div>
+<label style="margin-top:8px">L'action ou l'idée<textarea id="texte" rows="2"></textarea></label>
+<p><button id="add">Ajouter</button></p></div>
+<div class="card"><h2>Graines publiées (<span id="n">0</span>)</h2><div id="liste"></div>
+<p><button id="copy">Copier le fichier</button> <a class="btn l" href="https://github.com/FEMASHDF/MSP-CPTS-a-l-ecoute/edit/main/outils/contributions-potager-jardin.json" target="_blank" rel="noopener">Ouvrir le fichier sur GitHub ↗</a></p>
+<textarea id="json" rows="6" readonly></textarea></div>
+</div>
+<script>
+let L=[]; const $=i=>document.getElementById(i);
+const TL={reperer:"Repérer et orienter",prevention:"Prévention",equipe:"Organisation d'équipe",partenariat:"Partenariats"};
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function aff(){ $("n").textContent=L.length; $("json").value=JSON.stringify(L,null,1);
+ $("liste").innerHTML=L.length?`<table><tr><th>Structure</th><th>Type</th><th>Thème</th><th>Dép.</th><th>Texte</th><th></th></tr>${L.map((x,i)=>`<tr><td>${x.org}${x.nom?" · "+esc(x.nom):""}</td><td>${x.type==="action"?"Action":"Idée"}</td><td>${TL[x.theme]}</td><td>${x.dep}</td><td>${esc(x.texte)}</td><td><button data-i="${i}" style="background:#a33a2c;border-color:#a33a2c">×</button></td></tr>`).join("")}</table>`:'<p class="muted">Aucune graine publiée pour l\'instant.</p>'; }
+fetch("contributions-potager-jardin.json?"+Date.now()).then(r=>r.ok?r.json():[]).then(j=>{L=Array.isArray(j)?j:[];aff();}).catch(aff);
+$("date").value=new Date().toISOString().slice(0,10);
+$("add").onclick=()=>{ const t=$("texte").value.trim(); if(!t) return; L.push({type:$("type").value,org:$("org").value,theme:$("theme").value,dep:$("dep").value,texte:t,nom:$("nom").value.trim(),date:$("date").value}); $("texte").value=""; aff(); };
+$("liste").onclick=e=>{ const b=e.target.closest("[data-i]"); if(b){ L.splice(+b.dataset.i,1); aff(); } };
+$("copy").onclick=()=>{ navigator.clipboard.writeText($("json").value).then(()=>{$("copy").textContent="Copié !";setTimeout(()=>$("copy").textContent="Copier le fichier",1500);},()=>{$("json").select();}); };
+</script></body></html>

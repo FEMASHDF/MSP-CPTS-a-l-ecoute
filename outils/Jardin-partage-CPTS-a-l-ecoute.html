@@ -73,7 +73,7 @@ form{display:grid; gap:10px}
   <header>
     <h1>Le jardin partagé de CPTS à l'écoute</h1>
     <p>Sur le territoire d'une CPTS, les professionnels cultivent ensemble un jardin partagé, entre la MSP, la pharmacie, le CMP et les autres structures. Une action menée y fait fleurir une plante, une idée y sème une jeune pousse.</p>
-    <span class="proto">Prototype : les contributions affichées sont des exemples</span>
+    <span class="proto" id="proto-ex" hidden>Les plantes affichées sont des exemples : plantez la première graine de votre équipe !</span>
   </header>
 
   <div class="grid">
@@ -121,8 +121,8 @@ form{display:grid; gap:10px}
             <label for="a-dep">Département<select id="a-dep"><option>Aisne</option><option selected>Nord</option><option>Oise</option><option>Pas-de-Calais</option><option>Somme</option></select></label>
           </div>
           <label for="a-nom">Nom de la CPTS<input id="a-nom" placeholder="Facultatif"></label>
-          <button class="primary" type="submit">Planter ma graine</button>
-          <p class="note">Dans ce prototype, votre plante apparaît seulement sur votre écran. La version finale sera reliée à un formulaire.</p>
+          <label for="a-mail">E-mail de contact<input id="a-mail" type="email" placeholder="Facultatif : pour vous recontacter"></label><button class="primary" type="submit">Planter notre graine</button>
+          <p class="note">Votre graine est transmise à la FEMAS Hauts-de-France. Elle apparaît tout de suite sur votre écran (« en attente »), puis dans le jardin partagé de toutes les équipes après validation. N'indiquez aucune information permettant d'identifier un patient.</p>
         </form>
       </section>
 
@@ -168,7 +168,15 @@ const EX=[
  ["idee","CPTS","Pas-de-Calais","partenariat","Un partenariat avec la mission locale pour les jeunes"],
  ["action","CPTS","Aisne","partenariat","Un lien régulier avec le PTSM du territoire"]
 ].map((r,i)=>({id:i,type:r[0],org:r[1],dep:r[2],theme:r[3],texte:r[4],nom:"Exemple",ex:true}));
-let items=[...EX];
+const CLE_MES="ecoute-mes-graines";
+function mesGraines(){ try{ return JSON.parse(localStorage.getItem(CLE_MES)||"[]"); }catch(e){ return []; } }
+let VALID=[];
+let items=[];
+function compose(){ const val=VALID.filter(v=>v.org===F.org);
+  const mes=mesGraines().filter(m=>!VALID.some(v=>v.texte===m.texte&&v.org===m.org));
+  const ex=val.length?[]:EX.filter(e=>e.org===F.org);
+  const pe=document.getElementById("proto-ex"); if(pe) pe.hidden=!ex.length;
+  items=[...ex, ...val.map((v,i)=>Object.assign({id:1000+i,ex:false},v)), ...mes.map((m,i)=>Object.assign({},m,{id:5000+i,pending:true}))]; }
 const F={org:"CPTS",dep:"tous",type:"tous"};
 const NS="http://www.w3.org/2000/svg";
 const svg=document.getElementById("svg");
@@ -266,13 +274,14 @@ function plant(it,slot,animate){
 svg.appendChild(bedLayers.MSP); svg.appendChild(bedLayers.CPTS); svg.appendChild(plants);
 const tipEl=document.getElementById("tip"), scene=document.getElementById("scene");
 function tip(it,slot){const b=scene.getBoundingClientRect(),pt=svg.createSVGPoint();pt.x=slot[0];pt.y=slot[1];const q=pt.matrixTransform(svg.getScreenCTM());
- tipEl.innerHTML=`<b>${it.type==="action"?"Action menée":"Idée"}</b>${esc(it.texte)}<br><small>${it.org} · ${it.dep} · ${THEMES[it.theme].l}${it.ex?" · exemple":(it.nom?" · "+esc(it.nom):"")}</small>`;
+ tipEl.innerHTML=`<b>${it.type==="action"?"Action menée":"Idée"}</b>${esc(it.texte)}<br><small>${it.org} · ${it.dep} · ${THEMES[it.theme].l}${it.ex?" · exemple":((it.nom?" · "+esc(it.nom):"")+(it.pending?" · en attente de validation":""))}</small>`;
  tipEl.style.left=Math.min(Math.max(q.x-b.left,140),b.width-140)+"px"; tipEl.style.top=(q.y-b.top-18)+"px"; tipEl.hidden=false}
 function hide(){tipEl.hidden=true}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 function match(it){return (it.org===F.org)&&(F.dep==="tous"||it.dep===F.dep)&&(F.type==="tous"||it.type===F.type)}
 function render(newId){
+ compose();
  plants.innerHTML="";
  const V=F.org, SLOTS=SLOTSV[V];
  houseG.style.display=V==="MSP"?"":"none"; gardenG.style.display=V==="CPTS"?"":"none";
@@ -284,7 +293,7 @@ function render(newId){
  document.getElementById("n-idees").textContent=vis.filter(i=>i.type==="idee").length;
  document.getElementById("n-equipes").textContent=new Set(vis.map(i=>i.dep)).size;
  const list=document.getElementById("list");
- list.innerHTML=[...vis].reverse().slice(0,30).map(it=>`<div class="item"><i class="dot" style="background:${THEMES[it.theme].c}"></i><div><b>${esc(it.texte)}</b><small>${it.type==="action"?"Action menée":"Idée"} · ${it.org} · ${it.dep}${it.ex?" · exemple":(it.nom?" · "+esc(it.nom):"")}</small></div></div>`).join("")||'<p class="note">Aucune contribution pour ce filtre.</p>';
+ list.innerHTML=[...vis].reverse().slice(0,30).map(it=>`<div class="item"><i class="dot" style="background:${THEMES[it.theme].c}"></i><div><b>${esc(it.texte)}</b><small>${it.type==="action"?"Action menée":"Idée"} · ${it.org} · ${it.dep}${it.ex?" · exemple":((it.nom?" · "+esc(it.nom):"")+(it.pending?" · en attente de validation":""))}</small></div></div>`).join("")||'<p class="note">Aucune contribution pour ce filtre.</p>';
 }
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
  document.querySelectorAll(`.chip[data-f="${b.dataset.f}"]`).forEach(x=>x.setAttribute("aria-pressed","false"));
@@ -293,13 +302,24 @@ document.getElementById("f-dep").addEventListener("change",e=>{F.dep=e.target.va
 document.getElementById("f-type").addEventListener("change",e=>{F.type=e.target.value;render()});
 document.getElementById("form").addEventListener("submit",e=>{
  e.preventDefault(); const t=document.getElementById("a-texte").value.trim(); if(!t)return;
- const it={id:items.length+100,type:document.getElementById("a-type").value,org:document.getElementById("a-org").value,dep:document.getElementById("a-dep").value,theme:document.getElementById("a-theme").value,texte:t,nom:document.getElementById("a-nom").value.trim(),ex:false};
- items.push(it); F.org=it.org;F.dep="tous";F.type="tous";
- document.querySelectorAll('.chip[data-f="org"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===it.org?"true":"false"));
- document.getElementById("f-dep").value="tous"; document.getElementById("f-type").value="tous";
- render(it.id); e.target.reset();
- const ts=document.getElementById("toast"); ts.textContent=it.type==="action"?(it.org==="MSP"?"Votre plante a fleuri dans le potager de la maison":"Votre plante a fleuri dans le jardin partagé"):"Votre graine est semée"; ts.hidden=false; setTimeout(()=>ts.hidden=true,2600);
+ const it={type:document.getElementById("a-type").value,org:document.getElementById("a-org").value,dep:document.getElementById("a-dep").value,theme:document.getElementById("a-theme").value,texte:t,nom:document.getElementById("a-nom").value.trim(),date:new Date().toISOString().slice(0,10)};
+ const mail=(document.getElementById("a-mail")||{}).value||"";
+ try{ const l=mesGraines(); l.push(it); localStorage.setItem(CLE_MES,JSON.stringify(l)); }catch(err){}
+ const fd=new FormData(); fd.append("formID","263375925313359");
+ const TL={reperer:"Repérer et orienter",prevention:"Prévention",equipe:"Organisation d'équipe",partenariat:"Partenariats"};
+ [["q1_type",it.type==="action"?"Action menée":"Idée"],["q2_org",it.org],["q3_theme",TL[it.theme]+" ("+it.theme+")"],["q4_dep",it.dep],["q5_texte",it.texte],["q6_nom",it.nom],["q7_email",mail],["q8_source",location.href.split("#")[0]]].forEach(([k,v])=>fd.append(k,v));
+ fetch("https://eu-submit.jotform.com/submit/263375925313359/",{method:"POST",mode:"no-cors",body:fd}).catch(()=>{});
+ F.dep="tous";F.type="tous"; document.getElementById("f-dep").value="tous"; document.getElementById("f-type").value="tous";
+ render(); e.target.reset();
+ const ts=document.getElementById("toast"); ts.textContent=(it.type==="action"?"Votre plante a fleuri":"Votre graine est semée")+" : elle est transmise à la FEMAS et sera visible par toutes les équipes après validation."; ts.hidden=false; setTimeout(()=>ts.hidden=true,4200);
 });
+/* Pré-remplissage depuis la démarche ou la fiche action (?texte=…&type=action&theme=prevention&nom=…&dep=Nord) */
+(function(){ const q=new URLSearchParams(location.search);
+ [["texte","a-texte"],["type","a-type"],["theme","a-theme"],["nom","a-nom"],["dep","a-dep"]].forEach(([k,id])=>{ const v=q.get(k); const el=document.getElementById(id); if(v&&el) el.value=v; });
+ if(q.get("texte")) setTimeout(()=>{ const f=document.getElementById("a-texte"); f.scrollIntoView({block:"center"}); f.focus(); },400);
+})();
+/* Contributions validées par la FEMAS (contributions-potager-jardin.json) */
+fetch("contributions-potager-jardin.json?"+Date.now()).then(r=>r.ok?r.json():[]).then(j=>{ VALID=Array.isArray(j)?j:[]; render(); }).catch(()=>{});
 render();
 </script>
 

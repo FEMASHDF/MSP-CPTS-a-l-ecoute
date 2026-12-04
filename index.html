@@ -13800,6 +13800,10 @@ function potagerEncart(k, avecAction){ k=k||S.entry; const cp=k==="cpts";
     <span>${cp?"Plantez les idées et les actions de votre territoire, et inspirez-vous de celles des autres CPTS.":"Plantez les idées et les actions de votre équipe, et inspirez-vous de celles des autres MSP."} Une action menée fait fleurir une plante, une idée sème une jeune pousse.</span></div>
     <a class="btn" href="${potagerURL(k,avecAction)}" target="_blank" rel="noopener">🌱 ${cp?"Planter dans le jardin partagé":"Planter dans le potager"}</a></div>`; }
 
+function enqueteEncart(k){ k=k||S.entry; const cp=k==="cpts";
+  return `<div class="potager-encart ${cp?"cpts":""}"><span class="pe-ill">${PLANTE}</span><div><b>L'enquête santé mentale : ${cp?"le jardin partagé":"le potager partagé"}</b>
+    <span>Chaque professionnel ${cp?"de la CPTS":"de l'équipe"} répond à sa façon : chaque réponse fait pousser ${cp?"sa parcelle du jardin":"son potager"}. Connaissances, pratique, besoins : une dizaine de minutes, anonyme, pour préparer l'auto-évaluation et les formations.</span></div>
+    <a class="btn" href="enquete-sante-mentale.html?v=${k}" target="_blank" rel="noopener">🧑‍🌾 Répondre à l'enquête</a></div>`; }
 /* ======================= Rendu général ======================= */
 function render(){
   syncAuto();
@@ -13816,6 +13820,7 @@ function render(){
     </button>`).join("")+`</nav>`;
   h+=`<div class="sec-head"><div><div class="eyebrow" style="color:${et.c}"><img class="logo-mini" src="${S.entry==="cpts"?ASSETS.LC:ASSETS.LM}" alt="">Étape ${et.n} · ${E().label}</div><h2 style="margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem)">${et.t}</h2><p class="lead court" style="margin:4px 0 0">${et.intro||""}</p></div>${ASSETS[et.ill]?`<img src="${ASSETS[et.ill]}" alt="">`:""}</div>`;
   h+=`<div class="subtabs">`+et.subs.map(s=>`<button data-sub="${s[0]}" class="${s[0]===sub?"on":""}">${s[1]}</button>`).join("")+`</div>`;
+  if(et.id==="auto") h+=enqueteEncart(S.entry);
   if(["agir","bilan","valoriser"].includes(et.id) && !(et.id==="valoriser"&&sub==="partager")) h+=potagerEncart(S.entry, et.id!=="agir");
   h+=(VUES[sub]||(()=>""))();
   h+=navBas(et,sub);

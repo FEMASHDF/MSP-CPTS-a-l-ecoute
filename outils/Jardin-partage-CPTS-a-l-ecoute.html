@@ -72,7 +72,7 @@ form{display:grid; gap:10px}
 <div class="wrap">
   <header>
     <h1>Le jardin partagé de CPTS à l'écoute</h1>
-    <p>Sur le territoire d'une CPTS, tout un écosystème cultive ensemble un jardin partagé : habitants, élus locaux, PTSM, CLSM, MSP, pharmacies, CMP, EPSM et professionnels libéraux. Une action menée y fait fleurir une plante, une idée y sème une jeune pousse.</p>
+    <p>Sur le territoire d'une CPTS, tout un écosystème cultive ensemble un jardin partagé. Parmi les principaux acteurs de la santé mentale : habitants, élus locaux, associations locales, PTSM, CLSM, MSP, pharmacies, CMP, EPSM, professionnels libéraux… Une action menée y fait fleurir une plante, une idée y sème une jeune pousse.</p>
     <span class="proto" id="proto-ex" hidden>Les plantes affichées sont des exemples : plantez la première graine de votre équipe !</span>
   </header>
 
@@ -223,31 +223,33 @@ function bat(x,w,h,roof,label,deco){const y=330;
  if(deco.croix){const cx=x+w/2,cy=deco.cy;el2("rect",{x:cx-4,y:cy-11,width:8,height:22,rx:2,fill:"#4c7d56"});el2("rect",{x:cx-11,y:cy-4,width:22,height:8,rx:2,fill:"#4c7d56"})}
  const t=el2("text",{x:x+w/2,y:y+24,"text-anchor":"middle","font-family":"Poppins, sans-serif","font-size":15,"font-weight":600,fill:"#12343a"}); t.textContent=label;
 }
-/* L'écosystème de la CPTS : habitants, élus locaux, PTSM, CLSM, MSP, pharmacies, CMP, EPSM, professionnels libéraux */
-function lab(x,y,lignes){ lignes.forEach((l,i)=>{ const t=el2("text",{x:x,y:y+i*15,"text-anchor":"middle","font-family":"Poppins, sans-serif","font-size":13,"font-weight":600,fill:"#12343a"}); t.textContent=l; }); }
-function bati(x,w,h,toit,c,croix){ const y=330;
- el2("rect",{x:x,y:y-h,width:w,height:h,rx:5,fill:"#fffaf2",stroke:"#548484","stroke-width":3});
- if(toit) el2("path",{d:`M${x-8} ${y-h+3} L${x+w/2} ${y-h-34} L${x+w+8} ${y-h+3}Z`,fill:c}); else el2("rect",{x:x-3,y:y-h-10,width:w+6,height:13,rx:3,fill:c});
- const n=Math.max(1,Math.floor((w-14)/26)); for(let r=0;r<(h>100?2:1);r++) for(let i=0;i<n;i++) el2("rect",{x:x+10+i*26,y:y-h+14+r*30,width:16,height:16,rx:3,fill:"#fcd8b4"});
- el2("rect",{x:x+w/2-9,y:y-26,width:18,height:26,rx:3,fill:"#548484"});
- if(croix){ const cx=x+w/2, cy=y-h+(h>100?78:46); el2("rect",{x:cx-3,y:cy-8,width:6,height:16,rx:2,fill:"#4c7d56"}); el2("rect",{x:cx-8,y:cy-3,width:16,height:6,rx:2,fill:"#4c7d56"}); }
+/* L'écosystème de la CPTS (principaux acteurs de santé mentale, liste non exhaustive), disposé comme un village */
+el2("path",{d:"M60 250 C260 190 640 185 940 235 L940 420 L60 420Z",fill:"#dbeacf"});
+function lab(x,y,lignes){ lignes.forEach((l,i)=>{ const t=el2("text",{x:x,y:y+i*14,"text-anchor":"middle","font-family":"Poppins, sans-serif","font-size":12.5,"font-weight":600,fill:"#12343a",stroke:"#f4f8ef","stroke-width":3,"paint-order":"stroke"}); t.textContent=l; }); }
+function bati(cx,base,sc,w,h,toit,c,croix,extra){ const g=el2("g",{transform:`translate(${cx},${base}) scale(${sc})`}); const x=-w/2,y=0;
+ const E=(n,a)=>el(n,a,g);
+ E("rect",{x:x,y:y-h,width:w,height:h,rx:5,fill:"#fffaf2",stroke:"#548484","stroke-width":3});
+ if(toit) E("path",{d:`M${x-8} ${y-h+3} L0 ${y-h-34} L${x+w+8} ${y-h+3}Z`,fill:c}); else E("rect",{x:x-3,y:y-h-10,width:w+6,height:13,rx:3,fill:c});
+ const n=Math.max(1,Math.floor((w-14)/26)); for(let r=0;r<(h>100?2:1);r++) for(let i=0;i<n;i++) E("rect",{x:x+10+i*26,y:y-h+14+r*30,width:16,height:16,rx:3,fill:"#fcd8b4"});
+ E("rect",{x:-9,y:y-26,width:18,height:26,rx:3,fill:"#548484"});
+ if(croix){ const cy=y-h+(h>100?78:46); E("rect",{x:-3,y:cy-8,width:6,height:16,rx:2,fill:"#4c7d56"}); E("rect",{x:-8,y:cy-3,width:16,height:6,rx:2,fill:"#4c7d56"}); }
+ if(extra) extra(E,x,y,w,h);
 }
-function perso(x,c,h){ const y=330; el2("circle",{cx:x,cy:y-h-9,r:8,fill:"#e9c2a0"}); el2("path",{d:`M${x-11} ${y} C${x-11} ${y-h+6} ${x+11} ${y-h+6} ${x+11} ${y}Z`,fill:c}); }
-const _eco=el("g",{transform:"translate(-16,0)"},gardenG); const _prev=CUR; CUR=_eco;
-// Habitants
-perso(92,"#9cc090",40); perso(116,"#cc6054",50); perso(140,"#7fb6bd",36); lab(116,350,["Habitants"]);
-// Élus locaux : la mairie
-bati(166,78,92,true,"#00505b"); el2("rect",{x:203,y:186,width:3,height:28,fill:"#548484"}); el2("path",{d:"M206 186 h16 l-4 6 l4 6 h-16z",fill:"#cc6054"}); lab(205,350,["Élus locaux"]);
-// PTSM et CLSM : les instances de coordination
-bati(262,74,70,false,"#9c4f7c"); lab(299,350,["PTSM"]);
-bati(354,74,78,false,"#2c6a8f"); lab(391,350,["CLSM"]);
-// MSP, pharmacies, CMP, EPSM, professionnels libéraux
-bati(446,90,104,true,"#00505b",true); lab(491,350,["MSP"]);
-bati(554,74,76,false,"#4c7d56",true); lab(591,350,["Pharmacies"]);
-bati(646,84,92,false,"#548484"); lab(688,350,["CMP"]);
-bati(748,92,140,false,"#00505b"); lab(794,350,["EPSM"]);
-bati(858,72,84,true,"#cc6054"); lab(894,350,["Professionnels","libéraux"]);
-CUR=_prev;
+function perso(x,base,c,h){ el2("circle",{cx:x,cy:base-h-9,r:8,fill:"#e9c2a0"}); el2("path",{d:`M${x-11} ${base} C${x-11} ${base-h+6} ${x+11} ${base-h+6} ${x+11} ${base}Z`,fill:c}); }
+function arbre(x,base,s){ el2("rect",{x:x-3,y:base-22*s,width:6,height:22*s,fill:"#7a5a3c"}); el2("circle",{cx:x,cy:base-30*s,r:16*s,fill:"#8fbf83"}); }
+// arrière-plan : PTSM, CLSM, élus locaux, EPSM
+bati(470,215,.68,74,70,false,"#9c4f7c"); lab(470,229,["PTSM"]);
+bati(330,232,.75,74,78,false,"#2c6a8f"); lab(330,246,["CLSM"]);
+bati(615,246,.8,78,92,true,"#00505b",false,(E,x,y,w,h)=>{ E("rect",{x:-1.5,y:y-h-60,width:3,height:28,fill:"#548484"}); E("path",{d:`M1.5 ${y-h-60} h16 l-4 6 l4 6 h-16z`,fill:"#cc6054"}); }); lab(615,260,["Élus locaux"]);
+bati(795,258,.8,92,140,false,"#00505b"); lab(795,272,["EPSM"]);
+arbre(395,236,.9); arbre(705,250,1); arbre(895,250,.8); arbre(205,262,.9);
+// premier plan : MSP, pharmacies, associations, CMP, professionnels libéraux, habitants
+bati(130,332,1,90,104,true,"#00505b",true); lab(130,348,["MSP"]);
+bati(255,348,.92,74,76,false,"#4c7d56",true); lab(255,364,["Pharmacies"]);
+bati(385,366,.82,80,70,true,"#e3b04b",false,(E,x,y,w,h)=>{ E("path",{d:`M0 ${y-h+34} c-6-7-16-3-10 5 l10 8 l10-8 c6-8-4-12-10-5z`,fill:"#cc6054"}); }); lab(385,381,["Associations","locales"]);
+bati(695,348,.95,84,92,false,"#548484"); lab(695,364,["CMP"]);
+bati(865,338,.9,72,84,true,"#cc6054"); lab(865,354,["Professionnels","libéraux"]);
+perso(572,374,"#9cc090",36); perso(592,378,"#cc6054",44); perso(612,374,"#7fb6bd",32); lab(592,394,["Habitants"]);
 el2("path",{d:"M470 380 C480 520 520 640 500 800 L560 800 C580 640 540 520 530 380Z",fill:"#eadcc4"});
 el2("rect",{x:494,y:420,width:12,height:70,fill:"#7a5a3c"});
 el2("rect",{x:430,y:400,width:140,height:42,rx:8,fill:"#c99b6d"});

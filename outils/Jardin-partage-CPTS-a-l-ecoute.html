@@ -345,5 +345,51 @@ fetch("contributions-potager-jardin.json?"+Date.now()).then(r=>r.ok?r.json():[])
 render();
 </script>
 
+<script>/* CPTS : la CPTS n'est pas effectrice de soins — on parle de population, d'habitants, pas de patients */
+(function(){
+var R=[
+ [/autour du patient/g,"autour du \u0001"],
+ [/Informer nos patients/g,"Informer la population"],
+ [/Les patients que notre équipe accompagne/g,"Les publics de notre territoire"],
+ [/Ce qui a changé pour les patients/g,"Ce qui a changé pour la population"],
+ [/l'impact pour les patients/g,"l'impact pour la population"],
+ [/[Ff]iches? pour les patients/g,function(m){return (m[0]==="F"?"S":"s")+"upports pour la population";}],
+ [/supports? patients/gi,function(m){return m.slice(0,m.indexOf(" "))+" pour la population";}],
+ [/Pour les patients/g,"Pour la population"],
+ [/pour les patients/g,"pour la population"],
+ [/aux patients/g,"à la population"],
+ [/(?:à |avec |de )?(?:nos|vos|leurs|ses) patients/g,function(m){return (m.indexOf("à ")===0?"à ":m.indexOf("avec ")===0?"avec ":m.indexOf("de ")===0?"de ":"")+"la population du territoire";}],
+ [/patientèle/g,"population du territoire"],
+ [/de mon patient\b/g,"d'un habitant"],[/\b([Mm])on patient\b/g,function(m,a){return (a==="M"?"L":"l")+"'habitant";}],[/\b([Mm])a patiente\b/g,function(m,a){return (a==="M"?"L":"l")+"'habitante";}],[/\b([Mm])es patients\b/g,function(m,a){return (a==="M"?"L":"l")+"es habitants";}],
+ [/retours de patients/g,"retours d'habitants"],
+ [/situations de patients/g,"situations rencontrées sur le territoire"],
+ [/patients partenaires/g,"usagers partenaires"],
+ [/patients inclus/g,"personnes incluses"],
+ [/Patients (repérés|orientés|adressés|inclus|sensibilisés)/g,function(m,a){return "Personnes "+a.replace(/s$/,"es").replace(/ses$/,"es");}],
+ [/patients (repérés|orientés|adressés|sensibilisés)/g,function(m,a){return "personnes "+a.replace(/s$/,"es");}],
+ [/patient\(s\) orienté\(s\)/g,"personne(s) orientée(s)"],
+ [/(\b[Dd])u patient\b/g,"$1e l'habitant"],[/(\b[Aa])u patient\b/g,"$1 l'habitant"],[/\b([Ll])e patient\b/g,"$1'habitant"],[/\b([Cc])e patient\b/g,"$1et habitant"],
+ [/\b([Uu])ne patiente\b/g,"$1ne habitante"],[/\b([Ll])a patiente\b/g,"$1'habitante"],
+ [/Patients/g,"Habitants"],[/patients/g,"habitants"],[/Patiente/g,"Habitante"],[/patiente/g,"habitante"],[/Patient\b/g,"Habitant"],[/patient\b/g,"habitant"],
+ [/\u0001/g,"patient"]
+];
+function conv(t){ if(!/atient/.test(t)) return t; R.forEach(function(r){ t=t.replace(r[0],r[1]); }); return t; }
+function passe(racine){
+  if(!racine) return;
+  if(racine.nodeType===3){ var v=conv(racine.data); if(v!==racine.data) racine.data=v; return; }
+  if(racine.nodeType!==1) return;
+  var w=document.createTreeWalker(racine,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ var p=n.parentNode; return (p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))?2:1; }});
+  var n,l=[]; while((n=w.nextNode())) if(/atient/.test(n.data)) l.push(n);
+  l.forEach(function(x){ var v=conv(x.data); if(v!==x.data) x.data=v; });
+  var els=racine.querySelectorAll?racine.querySelectorAll("[placeholder],[title],[aria-label],img[alt],option"):[];
+  [racine].concat([].slice.call(els)).forEach(function(e){ ["placeholder","title","aria-label","alt"].forEach(function(a){ var v=e.getAttribute&&e.getAttribute(a); if(v&&/atient/.test(v)){ var c=conv(v); if(c!==v) e.setAttribute(a,c); } }); });
+}
+window.ecoutePopulation={conv:conv,passe:passe,actif:false,
+  demarrer:function(test){ var self=this; function go(){ if(!test()) return; passe(document.body); }
+    go(); new MutationObserver(function(ms){ if(!test()) return; ms.forEach(function(m){ if(m.type==="characterData") passe(m.target); else m.addedNodes.forEach(passe); }); }).observe(document.body,{childList:true,subtree:true,characterData:true});
+    new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:["class"]}); setTimeout(go,800); setTimeout(go,2000); }};
+})();
+
+window.addEventListener("load",function(){ecoutePopulation.demarrer(()=>true);});</script>
 </body>
 </html>

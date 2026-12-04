@@ -506,6 +506,7 @@ const LIENS = {
   reunion:   "https://view.genially.com/6ad5c2d3d3d4d529ffda54e2",
   referent:  "https://view.genially.com/6ad34f56f36b869132b4c86b",
   protocole: "https://view.genially.com/6accec0852194c74477b0ee4",
+  protocoleForm: "https://femashdf.github.io/Protocoles-MSP/",
   ouAdresser:"https://view.genially.com/6acce16579b283199f1548be",
   catalogue: "https://view.genially.com/68e7c1ad7e5aa8d46cd1e395",
   afficheMSP:"outils/Affiche-MSP-a-l-ecoute.html",
@@ -14131,11 +14132,12 @@ VUES.choisir = ()=>{ const p=D().projet, nv=niveau(score(S.entry).pct), ty=p.typ
         <li><b>Choisir un thème</b> à partir des priorités de l'auto-évaluation et des situations vécues par l'équipe.</li>
         <li><b>Constituer un petit groupe</b> d'au moins trois métiers, dont le binôme référent.</li>
         <li><b>Partir des fiches réflexes</b> et des recommandations (HAS) : repérer, évaluer, orienter, suivre.</li>
-        <li><b>Rédiger</b> qui fait quoi, quand, avec quels outils, et les contacts des partenaires.</li>
+        <li><b>Rédiger</b> qui fait quoi, quand, avec quels outils, et les contacts des partenaires, avec le <a href="${LIENS.protocoleForm}" target="_blank" rel="noopener">formulaire type du protocole pluriprofessionnel</a>.</li>
         <li><b>Valider en réunion</b> et présenter le protocole à toute l'équipe.</li>
         <li><b>Évaluer</b> son utilisation après quelques mois, avec 2 ou 3 indicateurs simples.</li>
       </ol>
-      <div class="tools"><a class="tool" href="${LIENS.protocole}" target="_blank" rel="noopener"><b>Kit « Construire un protocole »</b><span>La méthode pas à pas</span></a><a class="tool" href="#" data-go="outiller|bo_consult"><b>Fiches réflexes</b><span>La base clinique du protocole</span></a>${outilCarte("ficheAction")}</div>
+      <div class="encart" style="background:#2c6a8f;margin:14px 0"><span style="font-size:30px;line-height:1">📝</span><div><b>Le formulaire type du protocole pluriprofessionnel</b>Thématique, fiche d'identité, parcours puis protocole rédigé selon la trame QQOQPC (qui, quoi, où, quand, comment, pourquoi) : l'outil FEMAS Hauts-de-France prépare un protocole conforme à l'ACI. Pour la santé mentale, choisissez la thématique « Troubles psychiques, social, maltraitance ».</div><a class="btn" style="background:#fff;color:#2c6a8f;text-decoration:none;white-space:nowrap" href="${LIENS.protocoleForm}" target="_blank" rel="noopener">Ouvrir le formulaire ↗</a></div>
+      <div class="tools"><a class="tool" href="${LIENS.protocoleForm}" target="_blank" rel="noopener"><b>Formulaire type du protocole</b><span>Générer notre protocole pluriprofessionnel (trame QQOQPC)</span></a><a class="tool" href="${LIENS.protocole}" target="_blank" rel="noopener"><b>Kit « Construire un protocole »</b><span>La méthode pas à pas</span></a><a class="tool" href="#" data-go="outiller|bo_consult"><b>Fiches réflexes</b><span>La base clinique du protocole</span></a>${outilCarte("ficheAction")}</div>
       <h3 style="margin-top:14px">Thèmes de protocole proposés</h3>
       <div class="sugg">${V5.RESSOURCES.filter(r=>r.type==="action"&&/^Protocole|protocole/.test(r.titre)).map(r=>`<button class="lvl3" data-choose="${esc(r.titre)}">${esc(r.titre)}</button>`).join("")}</div></div>`;
   } else if(ty==="parcours"){

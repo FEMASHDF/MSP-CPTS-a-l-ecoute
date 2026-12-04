@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>Le jardin partagé de CPTS à l'écoute</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout : la silhouette à gauche (le jardin qui grandit), le panneau de lecture et de contribution à droite ; une colonne sur téléphone. */
+:root{
+  --bg:#eef3f0; --surface:#ffffff; --ink:#12343a; --muted:#4f6b6e; --line:#d5e2dc;
+  --teal:#00505b; --teal-deep:#06343d; --sage:#9cc090; --peach:#fcd8b4; --coral:#cc6054; --slate:#548484;
+  --scene:#dcebe3; --scene-2:#fdf3e6;
+  --display:"Poppins","Segoe UI",system-ui,sans-serif; --text:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0b2328; --surface:#11323a; --ink:#e8f1ee; --muted:#a6bfbc; --line:#24505a; --teal:#7fc3c9; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#0b2328; --surface:#11323a; --ink:#e8f1ee; --muted:#a6bfbc; --line:#24505a; --teal:#7fc3c9; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--text); font-size:15px; line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:24px 40px}
+.wrap{max-width:1240px; margin:0 auto; display:grid; gap:22px}
+header h1{font-family:var(--display); font-size:clamp(1.6rem,3vw,2.3rem); margin:0; color:var(--teal); text-wrap:balance; line-height:1.15}
+header p{margin:6px 0 0; color:var(--muted); max-width:62ch}
+.proto{display:inline-block; margin-top:10px; font-size:.82rem; font-weight:600; color:#8a4a1c; background:#fde9d4; border:1px solid #f1cfa9; border-radius:999px; padding:3px 12px}
+.grid{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:22px; align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.scene{background:radial-gradient(120% 90% at 50% 30%,var(--scene-2),var(--scene)); border-radius:22px; overflow:hidden; position:relative; aspect-ratio:880/760; max-width:100%}
+.scene svg{width:100%; height:100%; display:block}
+.legend{position:absolute; left:14px; top:12px; display:flex; flex-wrap:wrap; gap:6px 14px; color:#12343a; font-size:.8rem; background:rgba(255,255,255,.75); padding:6px 10px; border-radius:999px}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.dot{width:12px; height:12px; border-radius:50%; display:inline-block}
+.tip{position:absolute; pointer-events:none; max-width:260px; background:#fff; color:#12343a; border-radius:12px; padding:10px 12px; font-size:.86rem; box-shadow:0 10px 30px rgba(0,0,0,.25); transform:translate(-50%,calc(-100% - 14px))}
+.tip b{font-family:var(--display); display:block; font-size:.92rem}
+.tip small{color:#4f6b6e}
+.panel{display:grid; gap:16px; min-width:0}
+.box{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; min-width:0}
+.box h2{font-family:var(--display); font-size:1.05rem; margin:0 0 10px; color:var(--teal)}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.stat{font-variant-numeric:tabular-nums}
+.stat strong{display:block; font-family:var(--display); font-size:1.7rem; line-height:1.1}
+.stat span{color:var(--muted); font-size:.82rem}
+.filters{display:flex; flex-wrap:wrap; gap:8px}
+.chip{border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:999px; padding:6px 12px; font:inherit; font-size:.86rem; cursor:pointer; min-height:34px}
+.chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:var(--surface)}
+.chip:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{outline:3px solid var(--coral); outline-offset:2px}
+select,input,textarea{font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px 10px; width:100%}
+label{font-size:.84rem; font-weight:600; color:var(--muted); display:grid; gap:4px}
+form{display:grid; gap:10px}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+.primary{background:var(--coral); color:#fff; border:0; border-radius:12px; padding:11px 16px; font-family:var(--display); font-weight:600; cursor:pointer}
+.note{font-size:.8rem; color:var(--muted); margin:0}
+.list{display:grid; gap:8px; max-height:260px; overflow:auto; padding-right:4px}
+.item{display:grid; grid-template-columns:14px 1fr; gap:10px; align-items:start; font-size:.88rem}
+.item .dot{margin-top:5px}
+.item b{font-weight:600}
+.item small{color:var(--muted); display:block}
+.flower{cursor:pointer; transform-box:fill-box; transform-origin:center; outline:none}
+.flower:focus-visible .sway{filter:drop-shadow(0 0 6px #fff)}
+.flower.grow{animation:grow .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}
+.sway{animation:sway 5s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+@keyframes sway{50%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion: reduce){.flower.grow,.sway{animation:none}}
+.toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--teal-deep); color:#fff; padding:10px 16px; border-radius:12px; font-size:.9rem}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Le jardin partagé de CPTS à l'écoute</h1>
+    <p>Sur le territoire d'une CPTS, les professionnels cultivent ensemble un jardin partagé, entre la MSP, la pharmacie, le CMP et les autres structures. Une action menée y fait fleurir une plante, une idée y sème une jeune pousse.</p>
+    <span class="proto">Prototype : les contributions affichées sont des exemples</span>
+  </header>
+
+  <div class="grid">
+    <div class="scene" id="scene">
+      <svg id="svg" viewBox="60 40 880 760" role="img" aria-label="Le jardin partagé du territoire de la CPTS : une plante par contribution, rangée par thème"></svg>
+      <div class="legend" aria-hidden="true"><span>Plante en fleur : action menée</span><span>Jeune pousse : idée</span></div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+
+    <div class="panel">
+      <section class="box" aria-labelledby="t-stats">
+        <h2 id="t-stats">Ce qui pousse déjà</h2>
+        <div class="stats">
+          <div class="stat"><strong id="n-actions">0</strong><span>actions menées</span></div>
+          <div class="stat"><strong id="n-idees">0</strong><span>idées semées</span></div>
+          <div class="stat"><strong id="n-equipes">0</strong><span>départements</span></div>
+        </div>
+      </section>
+
+      <section class="box" aria-labelledby="t-filtres">
+        <h2 id="t-filtres">Filtrer</h2>
+        
+        <div class="row">
+          <label for="f-dep">Département
+            <select id="f-dep"><option value="tous">Tous</option><option>Aisne</option><option>Nord</option><option>Oise</option><option>Pas-de-Calais</option><option>Somme</option></select>
+          </label>
+          <label for="f-type">Type
+            <select id="f-type"><option value="tous">Actions et idées</option><option value="action">Actions menées</option><option value="idee">Idées</option></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="box" aria-labelledby="t-ajout">
+        <h2 id="t-ajout">Planter une graine</h2>
+        <form id="form">
+          <label for="a-texte">Votre action ou votre idée
+            <textarea id="a-texte" rows="2" required placeholder="Par exemple : un temps d'échange sur le repérage de la dépression"></textarea>
+          </label>
+          <div class="row">
+            <input type="hidden" id="a-org" value="CPTS">
+            <label for="a-type">C'est…<select id="a-type"><option value="action">une action menée</option><option value="idee">une idée</option></select></label>
+          </div>
+          <div class="row">
+            <label for="a-theme">Thème<select id="a-theme"><option value="reperer">Repérer et orienter</option><option value="prevention">Prévention</option><option value="equipe">Organisation d'équipe</option><option value="partenariat">Partenariats</option></select></label>
+            <label for="a-dep">Département<select id="a-dep"><option>Aisne</option><option selected>Nord</option><option>Oise</option><option>Pas-de-Calais</option><option>Somme</option></select></label>
+          </div>
+          <label for="a-nom">Nom de la CPTS<input id="a-nom" placeholder="Facultatif"></label>
+          <button class="primary" type="submit">Planter ma graine</button>
+          <p class="note">Dans ce prototype, votre plante apparaît seulement sur votre écran. La version finale sera reliée à un formulaire.</p>
+        </form>
+      </section>
+
+      <section class="box" aria-labelledby="t-liste">
+        <h2 id="t-liste">Dernières contributions</h2>
+        <div class="list" id="list"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const THEMES={reperer:{c:"#fcd8b4",l:"Repérer et orienter"},prevention:{c:"#9cc090",l:"Prévention"},equipe:{c:"#cc6054",l:"Organisation d'équipe"},partenariat:{c:"#7fb6bd",l:"Partenariats"}};
+const EX=[
+ ["action","MSP","Nord","reperer","Une fiche d'orientation partagée vers le CMP de secteur"],
+ ["action","CPTS","Pas-de-Calais","prevention","Rencontres en médiathèque avec les collégiens sur leur santé mentale"],
+ ["action","MSP","Somme","equipe","Un référent santé mentale identifié dans l'équipe"],
+ ["idee","MSP","Oise","prevention","Un atelier sommeil et stress en salle d'attente"],
+ ["action","CPTS","Nord","partenariat","Une convention de partenariat avec le CMP et le DAC"],
+ ["action","MSP","Aisne","reperer","Le PHQ-9 utilisé en consultation infirmière"],
+ ["idee","CPTS","Somme","partenariat","Rejoindre le conseil local de santé mentale"],
+ ["action","MSP","Pas-de-Calais","equipe","Une RCP mensuelle consacrée aux situations complexes"],
+ ["action","MSP","Nord","prevention","Une marche collective chaque semaine avec les patients"],
+ ["idee","MSP","Nord","reperer","Former l'accueil au repérage des signes d'alerte"],
+ ["action","CPTS","Oise","prevention","Une journée de sensibilisation pendant les SISM"],
+ ["action","MSP","Somme","partenariat","Des permanences d'une psychologue à la MSP"],
+ ["idee","CPTS","Aisne","equipe","Un groupe de travail santé mentale ouvert à toutes les professions"],
+ ["action","MSP","Oise","reperer","Un protocole pluriprofessionnel dépression"],
+ ["action","CPTS","Pas-de-Calais","partenariat","Un annuaire partagé des ressources du territoire"],
+ ["idee","MSP","Pas-de-Calais","prevention","Un affichage du 3114 dans tous les cabinets"],
+ ["action","MSP","Aisne","equipe","Un temps « Équipe à l'écoute » pour prendre soin de l'équipe"],
+ ["action","CPTS","Nord","reperer","Une formation aux premiers secours en santé mentale"],
+ ["idee","MSP","Somme","partenariat","Un lien régulier avec la maison des adolescents"],
+ ["action","MSP","Nord","prevention","Des ordonnances d'activité physique adaptée"],
+ ["action","CPTS","Somme","reperer","Un parcours d'orientation partagé avec le CMP"],
+ ["action","CPTS","Aisne","prevention","Des affiches du 3114 dans toutes les pharmacies du territoire"],
+ ["idee","CPTS","Nord","prevention","Un forum santé mentale pour les habitants"],
+ ["action","CPTS","Oise","equipe","Des rencontres pluriprofessionnelles trimestrielles sur des cas cliniques"],
+ ["action","CPTS","Pas-de-Calais","reperer","Un parcours santé mentale inscrit dans l'ACI"],
+ ["idee","CPTS","Somme","reperer","Un numéro unique pour joindre un référent santé mentale"],
+ ["action","CPTS","Nord","equipe","Un groupe de travail santé mentale avec des MSP du territoire"],
+ ["idee","CPTS","Pas-de-Calais","partenariat","Un partenariat avec la mission locale pour les jeunes"],
+ ["action","CPTS","Aisne","partenariat","Un lien régulier avec le PTSM du territoire"]
+].map((r,i)=>({id:i,type:r[0],org:r[1],dep:r[2],theme:r[3],texte:r[4],nom:"Exemple",ex:true}));
+let items=[...EX];
+const F={org:"CPTS",dep:"tous",type:"tous"};
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("svg");
+
+/* la maison intérieure et ses quatre carrés de potager, un par thème */
+function el(n,a,parent){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(parent||svg).appendChild(e);return e}
+const defs=el("defs",{});
+const ciel=el("linearGradient",{id:"ciel",x1:"0",y1:"0",x2:"0",y2:"1"},defs); el("stop",{offset:"0","stop-color":"#cfe8ea"},ciel); el("stop",{offset:"1","stop-color":"#fdf3e6"},ciel);
+const mur=el("linearGradient",{id:"mur",x1:"0",y1:"0",x2:"0",y2:"1"},defs); el("stop",{offset:"0","stop-color":"#fffaf2"},mur); el("stop",{offset:"1","stop-color":"#f6ead8"},mur);
+const houseG=el("g",{}), gardenG=el("g",{});
+let CUR=houseG;
+function el2(n,a,parent){return el(n,a,parent||CUR)}
+// herbe dehors
+el2("path",{d:"M60 770 C300 740 700 740 940 770 L940 800 L60 800Z",fill:"#b9d6ae"});
+// maison
+el2("rect",{x:140,y:280,width:720,height:490,rx:18,fill:"url(#mur)",stroke:"#00505b","stroke-width":10});
+el2("rect",{x:690,y:120,width:56,height:120,fill:"#548484"});
+el2("path",{d:"M100 300 L500 70 L900 300 Z",fill:"#00505b","stroke-linejoin":"round",stroke:"#00505b","stroke-width":16});
+el2("path",{d:"M190 290 L500 112 L810 290",fill:"none",stroke:"#0a6672","stroke-width":6});
+// cœur sur le toit
+el2("path",{d:"M500 236 C488 222 466 222 466 242 C466 258 488 270 500 282 C512 270 534 258 534 242 C534 222 512 222 500 236Z",transform:"translate(0,-40)",fill:"#cc6054"});
+// fenêtre avec le soleil
+el2("rect",{x:420,y:325,width:160,height:105,rx:14,fill:"url(#ciel)",stroke:"#548484","stroke-width":6});
+el2("circle",{cx:540,cy:362,r:22,fill:"#fcd8b4"});
+el2("path",{d:"M500 325 V430 M420 378 H580",stroke:"#548484","stroke-width":5});
+// lampe de bureau
+el2("path",{d:"M220 300 V330",stroke:"#548484","stroke-width":3}); el2("path",{d:"M200 350 L240 350 L230 330 L210 330Z",fill:"#fcd8b4"});
+// plancher
+el2("rect",{x:145,y:740,width:710,height:25,fill:"#e8d6bd"});
+// ---- le jardin partagé des CPTS
+CUR=gardenG;
+const ciel2=el("linearGradient",{id:"ciel2",x1:"0",y1:"0",x2:"0",y2:"1"},defs); el("stop",{offset:"0","stop-color":"#d6ecee"},ciel2); el("stop",{offset:"1","stop-color":"#fdf3e6"},ciel2);
+el2("rect",{x:60,y:40,width:880,height:760,fill:"url(#ciel2)"});
+el2("circle",{cx:830,cy:110,r:46,fill:"#fcd8b4"}); el2("circle",{cx:830,cy:110,r:74,fill:"#fcd8b4","fill-opacity":".25"});
+el2("path",{d:"M60 330 C300 300 700 300 940 330 L940 800 L60 800Z",fill:"#cfe3c6"});
+el2("path",{d:"M60 380 C300 360 700 360 940 380 L940 800 L60 800Z",fill:"#bcd8b0"});
+function bat(x,w,h,roof,label,deco){const y=330;
+ el2("rect",{x:x,y:y-h,width:w,height:h,rx:6,fill:"#fffaf2",stroke:"#548484","stroke-width":3});
+ if(roof==="toit") el2("path",{d:`M${x-10} ${y-h+4} L${x+w/2} ${y-h-46} L${x+w+10} ${y-h+4}Z`,fill:deco.c});
+ else el2("rect",{x:x-4,y:y-h-12,width:w+8,height:16,rx:4,fill:deco.c});
+ const n=Math.floor((w-20)/34); for(let i=0;i<n;i++)el2("rect",{x:x+14+i*34,y:y-h+20,width:22,height:22,rx:4,fill:"#fcd8b4"});
+ if(h>110) for(let i=0;i<n;i++)el2("rect",{x:x+14+i*34,y:y-h+56,width:22,height:22,rx:4,fill:"#fcd8b4"});
+ el2("rect",{x:x+w/2-12,y:y-34,width:24,height:34,rx:3,fill:"#548484"});
+ if(deco.croix){const cx=x+w/2,cy=deco.cy;el2("rect",{x:cx-4,y:cy-11,width:8,height:22,rx:2,fill:"#4c7d56"});el2("rect",{x:cx-11,y:cy-4,width:22,height:8,rx:2,fill:"#4c7d56"})}
+ const t=el2("text",{x:x+w/2,y:y+24,"text-anchor":"middle","font-family":"Poppins, sans-serif","font-size":15,"font-weight":600,fill:"#12343a"}); t.textContent=label;
+}
+bat(100,130,110,"toit","MSP",{c:"#00505b",croix:true,cy:200});
+bat(270,110,90,"plat","Pharmacie",{c:"#4c7d56",croix:true,cy:275});
+bat(420,170,120,"plat","CMP",{c:"#548484"});
+bat(630,120,95,"toit","Cabinet infirmier",{c:"#cc6054"});
+bat(790,110,160,"plat","Établissement",{c:"#00505b"});
+el2("path",{d:"M470 380 C480 520 520 640 500 800 L560 800 C580 640 540 520 530 380Z",fill:"#eadcc4"});
+el2("rect",{x:494,y:420,width:12,height:70,fill:"#7a5a3c"});
+el2("rect",{x:430,y:400,width:140,height:42,rx:8,fill:"#c99b6d"});
+const pan=el2("text",{x:500,y:427,"text-anchor":"middle","font-family":"Poppins, sans-serif","font-size":16,"font-weight":700,fill:"#fffaf2"}); pan.textContent="Jardin partagé";
+CUR=houseG;
+const BEDSV={MSP:{reperer:{x:180,y:535,w:300},prevention:{x:520,y:535,w:300},equipe:{x:180,y:705,w:300},partenariat:{x:520,y:705,w:300}},
+ CPTS:{reperer:{x:100,y:610,w:340},prevention:{x:560,y:610,w:340},equipe:{x:100,y:755,w:340},partenariat:{x:560,y:755,w:340}}};
+const plants=el("g",{});
+const bedLayers={MSP:el("g",{}),CPTS:el("g",{})};
+const SLOTSV={};
+for(const V of ["MSP","CPTS"]){const BEDS=BEDSV[V], bedLayer=bedLayers[V];
+Object.entries(BEDS).forEach(([k,b])=>{
+  el("rect",{x:b.x,y:b.y,width:b.w,height:36,rx:8,fill:"#c99b6d"},bedLayer);
+  el("rect",{x:b.x,y:b.y,width:b.w,height:10,rx:5,fill:"#7a5a3c"},bedLayer);
+  el("rect",{x:b.x+8,y:b.y+16,width:b.w-16,height:3,fill:"#b5855a"},bedLayer);
+  const t=el("text",{x:b.x+b.w/2,y:b.y+31,"text-anchor":"middle","font-family":"Poppins, sans-serif","font-size":15,"font-weight":600,fill:"#fffaf2"},bedLayer); t.textContent=THEMES[k].l;
+});
+// emplacements : deux rangs par carré
+const SLOTS={}; SLOTSV[V]=SLOTS;
+Object.entries(BEDS).forEach(([k,b])=>{SLOTS[k]=[];
+  for(const row of [0,1]) for(let i=0;i<8;i++){const x=b.x+22+i*((b.w-44)/7)+(row?18:0); if(x>b.x+b.w-16)continue; SLOTS[k].push([x,b.y+4-row*6,row])}
+  SLOTS[k].sort((p,q)=>p[2]-q[2]||Math.abs(p[0]-b.x-b.w/2)-Math.abs(q[0]-b.x-b.w/2));
+});}
+function plant(it,slot,animate){
+ const [x,y,row]=slot, c=THEMES[it.theme].c, h=it.type==="action"?(row?72:86)-(it.id%3)*8:34;
+ const g=el("g",{class:"flower"+(animate?" grow":""),tabindex:"0",transform:`translate(${x},${y})`},plants);
+ const s=el("g",{class:"sway",style:`animation-delay:${-(it.id%7)*0.7}s`},g);
+ el("path",{d:`M0 0 C-3 ${-h/2} 3 ${-h/2} 0 ${-h}`,stroke:"#6f9b69","stroke-width":4,fill:"none"},s);
+ el("path",{d:`M0 ${-h*0.35} C10 ${-h*0.35-14} 24 ${-h*0.35-10} 24 ${-h*0.35-2} C14 ${-h*0.35+4} 6 ${-h*0.35+2} 0 ${-h*0.35}Z`,fill:"#9cc090"},s);
+ el("path",{d:`M0 ${-h*0.55} C-10 ${-h*0.55-14} -24 ${-h*0.55-10} -24 ${-h*0.55-2} C-14 ${-h*0.55+4} -6 ${-h*0.55+2} 0 ${-h*0.55}Z`,fill:"#9cc090"},s);
+ if(it.type==="action"){
+  const top=el("g",{transform:`translate(0,${-h}) scale(1.5)`},s);
+  for(let k=0;k<6;k++){const a=k*Math.PI/3+it.id;el("ellipse",{cx:(Math.cos(a)*10).toFixed(1),cy:(Math.sin(a)*10).toFixed(1),rx:8,ry:6,transform:`rotate(${(a*180/Math.PI).toFixed(0)} ${(Math.cos(a)*10).toFixed(1)} ${(Math.sin(a)*10).toFixed(1)})`,fill:c},top)}
+  el("circle",{r:5.5,fill:it.theme==="reperer"?"#cc6054":"#fcd8b4"},top);
+ }else{
+  el("circle",{cx:0,cy:-h,r:6,fill:c},s);
+ }
+ g._tip=[x,y-h-18];
+ const show=()=>tip(it,g._tip);
+ g.addEventListener("mouseenter",show); g.addEventListener("focus",show);
+ g.addEventListener("mouseleave",hide); g.addEventListener("blur",hide);
+ g.setAttribute("aria-label",`${it.type==="action"?"Action":"Idée"} – ${it.texte} (${it.org}, ${it.dep})`);
+}
+svg.appendChild(bedLayers.MSP); svg.appendChild(bedLayers.CPTS); svg.appendChild(plants);
+const tipEl=document.getElementById("tip"), scene=document.getElementById("scene");
+function tip(it,slot){const b=scene.getBoundingClientRect(),pt=svg.createSVGPoint();pt.x=slot[0];pt.y=slot[1];const q=pt.matrixTransform(svg.getScreenCTM());
+ tipEl.innerHTML=`<b>${it.type==="action"?"Action menée":"Idée"}</b>${esc(it.texte)}<br><small>${it.org} · ${it.dep} · ${THEMES[it.theme].l}${it.ex?" · exemple":(it.nom?" · "+esc(it.nom):"")}</small>`;
+ tipEl.style.left=Math.min(Math.max(q.x-b.left,140),b.width-140)+"px"; tipEl.style.top=(q.y-b.top-18)+"px"; tipEl.hidden=false}
+function hide(){tipEl.hidden=true}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function match(it){return (it.org===F.org)&&(F.dep==="tous"||it.dep===F.dep)&&(F.type==="tous"||it.type===F.type)}
+function render(newId){
+ plants.innerHTML="";
+ const V=F.org, SLOTS=SLOTSV[V];
+ houseG.style.display=V==="MSP"?"":"none"; gardenG.style.display=V==="CPTS"?"":"none";
+ bedLayers.MSP.style.display=V==="MSP"?"":"none"; bedLayers.CPTS.style.display=V==="CPTS"?"":"none";
+ const vis=items.filter(match); const used={reperer:0,prevention:0,equipe:0,partenariat:0};
+ [...vis].sort((p,q)=>(p.type==="action")-(q.type==="action")).forEach(it=>{const k=it.theme,i=used[k]++; if(i<SLOTS[k].length)plant(it,SLOTS[k][i],it.id===newId)});
+ [...plants.children].sort((p,q)=>(+p.getAttribute("transform").split(",")[1].slice(0,-1))-(+q.getAttribute("transform").split(",")[1].slice(0,-1))).forEach(n=>plants.appendChild(n));
+ document.getElementById("n-actions").textContent=vis.filter(i=>i.type==="action").length;
+ document.getElementById("n-idees").textContent=vis.filter(i=>i.type==="idee").length;
+ document.getElementById("n-equipes").textContent=new Set(vis.map(i=>i.dep)).size;
+ const list=document.getElementById("list");
+ list.innerHTML=[...vis].reverse().slice(0,30).map(it=>`<div class="item"><i class="dot" style="background:${THEMES[it.theme].c}"></i><div><b>${esc(it.texte)}</b><small>${it.type==="action"?"Action menée":"Idée"} · ${it.org} · ${it.dep}${it.ex?" · exemple":(it.nom?" · "+esc(it.nom):"")}</small></div></div>`).join("")||'<p class="note">Aucune contribution pour ce filtre.</p>';
+}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(`.chip[data-f="${b.dataset.f}"]`).forEach(x=>x.setAttribute("aria-pressed","false"));
+ b.setAttribute("aria-pressed","true"); F[b.dataset.f]=b.dataset.v; render()}));
+document.getElementById("f-dep").addEventListener("change",e=>{F.dep=e.target.value;render()});
+document.getElementById("f-type").addEventListener("change",e=>{F.type=e.target.value;render()});
+document.getElementById("form").addEventListener("submit",e=>{
+ e.preventDefault(); const t=document.getElementById("a-texte").value.trim(); if(!t)return;
+ const it={id:items.length+100,type:document.getElementById("a-type").value,org:document.getElementById("a-org").value,dep:document.getElementById("a-dep").value,theme:document.getElementById("a-theme").value,texte:t,nom:document.getElementById("a-nom").value.trim(),ex:false};
+ items.push(it); F.org=it.org;F.dep="tous";F.type="tous";
+ document.querySelectorAll('.chip[data-f="org"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===it.org?"true":"false"));
+ document.getElementById("f-dep").value="tous"; document.getElementById("f-type").value="tous";
+ render(it.id); e.target.reset();
+ const ts=document.getElementById("toast"); ts.textContent=it.type==="action"?(it.org==="MSP"?"Votre plante a fleuri dans le potager de la maison":"Votre plante a fleuri dans le jardin partagé"):"Votre graine est semée"; ts.hidden=false; setTimeout(()=>ts.hidden=true,2600);
+});
+render();
+</script>
+
+</body>
+</html>

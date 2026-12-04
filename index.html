@@ -390,6 +390,22 @@ nav.steps .step .ill{display:none}
 nav.steps{gap:10px}
 .step{padding:10px 12px}
 @media (max-width:640px){nav.steps{gap:4px}.step{padding:6px 4px;border-top-width:4px;border-radius:12px}.step .n{width:26px;height:26px}}
+
+/* Potager / jardin partagé */
+.potager-encart{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#eef6ea,#fdf6ea);border:1px solid #cfe0c6;border-left:6px solid var(--sauge);border-radius:16px;padding:12px 16px;margin:0 0 16px}
+.potager-encart.cpts{border-left-color:#a85a1f;background:linear-gradient(135deg,#fbefe3,#eef6ea)}
+.potager-encart .pe-ill svg{width:52px;height:52px;display:block}
+.potager-encart div{flex:1 1 240px;min-width:0}
+.potager-encart b{display:block;font-family:var(--titre);color:var(--sauge);font-size:1.05rem}
+.potager-encart.cpts b{color:#a85a1f}
+.potager-encart span{font-size:.88rem;color:var(--gris)}
+.potager-encart .btn{background:var(--sauge);border-color:var(--sauge);color:#fff;text-decoration:none}
+.potager-encart.cpts .btn{background:#a85a1f;border-color:#a85a1f}
+.potager-flottant{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--sauge);color:var(--sauge);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:.88rem;text-decoration:none;box-shadow:0 8px 20px rgba(18,52,59,.18)}
+.potager-flottant svg{width:34px;height:34px}
+.potager-flottant:hover{background:#eef6ea}
+@media (max-width:640px){.potager-flottant span{display:none}.potager-flottant{padding:4px}}
+@media print{.potager-flottant,.potager-encart{display:none!important}}
 </style>
 
 </head>
@@ -13743,6 +13759,15 @@ function enEquipe(txt){ return `<div class="team"><b>En équipe</b>${txt}</div>`
 function outilCarte(k){ const o=OUTILS[k]; const f=o.f.startsWith("outils/")?o.f:o.f+"?v="+S.entry; return `<a class="tool" href="${f}" target="_blank" rel="noopener"><b>${o.t}${o.proto?'<span class="proto">PROTOTYPE</span>':""}</b><span>${o.d}</span></a>`; }
 function eb(n,t){ const et=ETAPES[n-1]; return `<div class="eyebrow" style="color:${et.c}">Étape ${n} · ${et.t}${t?" · "+t:""}</div>`; }
 
+
+/* ======================= Potager (MSP) et jardin partagé (CPTS) mis en avant ======================= */
+const PLANTE=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60V30" stroke="#3f7a56" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M32 40c8-10 20-10 22-6-6 8-16 9-22 6z" fill="#9cc090"/><path d="M32 46c-8-10-20-10-22-6 6 8 16 9 22 6z" fill="#9cc090"/><g transform="translate(32 20)"><circle r="7" cx="0" cy="-9" fill="#fcd8b4"/><circle r="7" cx="9" cy="0" fill="#fcd8b4"/><circle r="7" cx="0" cy="9" fill="#fcd8b4"/><circle r="7" cx="-9" cy="0" fill="#fcd8b4"/><circle r="5" fill="#cc6054"/></g><rect x="14" y="56" width="36" height="6" rx="3" fill="#c99b6d"/></svg>`;
+function potagerURL(k, avecAction){ const o=OUTILS[k==="cpts"?"jardin":"potager"]; const d=S[k]||{}; const q=new URLSearchParams(Object.assign({nom:(d.ident||{}).nom||""}, avecAction&&d.projet&&d.projet.titre?{texte:d.projet.titre,type:"action"}:{})); return o.f+"?"+q.toString(); }
+function potagerEncart(k, avecAction){ k=k||S.entry; const cp=k==="cpts";
+  return `<div class="potager-encart ${cp?"cpts":""}"><span class="pe-ill">${PLANTE}</span><div><b>${cp?"Le jardin partagé de CPTS à l'écoute":"Le potager de MSP à l'écoute"}</b>
+    <span>${cp?"Plantez les idées et les actions de votre territoire, et inspirez-vous de celles des autres CPTS.":"Plantez les idées et les actions de votre équipe, et inspirez-vous de celles des autres MSP."} Une action menée fait fleurir une plante, une idée sème une jeune pousse.</span></div>
+    <a class="btn" href="${potagerURL(k,avecAction)}" target="_blank" rel="noopener">🌱 ${cp?"Planter dans le jardin partagé":"Planter dans le potager"}</a></div>`; }
+
 /* ======================= Rendu général ======================= */
 function render(){
   syncAuto();
@@ -13759,8 +13784,10 @@ function render(){
     </button>`).join("")+`</nav>`;
   h+=`<div class="sec-head"><div><div class="eyebrow" style="color:${et.c}"><img class="logo-mini" src="${S.entry==="cpts"?ASSETS.LC:ASSETS.LM}" alt="">Étape ${et.n} · ${E().label}</div><h2 style="margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem)">${et.t}</h2><p class="lead court" style="margin:4px 0 0">${et.intro||""}</p></div>${ASSETS[et.ill]?`<img src="${ASSETS[et.ill]}" alt="">`:""}</div>`;
   h+=`<div class="subtabs">`+et.subs.map(s=>`<button data-sub="${s[0]}" class="${s[0]===sub?"on":""}">${s[1]}</button>`).join("")+`</div>`;
+  if(["agir","bilan","valoriser"].includes(et.id) && !(et.id==="valoriser"&&sub==="partager")) h+=potagerEncart(S.entry, et.id!=="agir");
   h+=(VUES[sub]||(()=>""))();
   h+=navBas(et,sub);
+  h+=`<a class="potager-flottant" style="${S.entry==="cpts"?"border-color:#a85a1f;color:#a85a1f":""}" href="${potagerURL(S.entry,false)}" target="_blank" rel="noopener" title="${S.entry==="cpts"?"Le jardin partagé":"Le potager"}">${PLANTE}<span>${S.entry==="cpts"?"Notre jardin partagé":"Notre potager"}</span></a>`;
   app.innerHTML=h;
 }
 function renderPill(){
@@ -13814,6 +13841,7 @@ function vueAccueil(){
       <p class="muted" style="margin:0">${e.intro}</p>
       <ul>${ETAPES.map((x,i)=>`<li>${av[i]?"✓ ":""}${x.t} : ${x.s}</li>`).join("")}</ul>
       ${n?`<div class="progress-conv"><div class="bar"><i style="width:${Math.round(n/ETAPES.length*100)}%"></i></div><span class="muted" style="font-size:12px">${n}/${ETAPES.length} étapes</span></div>`:""}
+      ${potagerEncart(k,false)}
       <button class="btn primary" style="${k==="cpts"?"background:#a85a1f;border-color:#a85a1f":""}" data-entry="${k}">${n?"Reprendre":"Commencer"} la démarche ${e.nom}</button>
     </div>`;}).join("")}
   </section>

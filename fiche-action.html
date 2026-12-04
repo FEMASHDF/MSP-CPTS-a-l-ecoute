@@ -257,6 +257,7 @@ const ETAPES_DEF = ["Préciser l'action, son public et ses objectifs en réunion
 /* ---------- État ---------- */
 function vide(){ return {ident:{}, q:{}, actions:[], cur:0, page:"accueil", sous:{c:"equipe"}, tab:"fiche"}; }
 let S=vide(); try{ const r=localStorage.getItem(KEY); if(r) S=Object.assign(vide(),JSON.parse(r)); }catch(e){}
+try{ const m=location.hash.match(/^#(suivre|bilan|valoriser|construire)(?:-(\d+))?$/); if(m){ S.page=m[1]; if(m[2]!=null&&S.actions[+m[2]]){ S.cur=+m[2]; S.tab="evaluer"; } } }catch(e){}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sub=t=>String(t).replace(/\{S\}/g,STRUCT).replace(/\{L\}/g,LAB);

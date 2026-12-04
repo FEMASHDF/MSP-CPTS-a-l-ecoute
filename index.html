@@ -248,6 +248,37 @@ nav.steps{grid-template-columns:repeat(6,1fr)}
 @media (max-width:640px){.hero-stats,.roles{grid-template-columns:1fr}.parc-step{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}}
 .bo-frame{display:block;width:100%;height:calc(100vh - 150px);min-height:620px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px}
 @media (max-width:640px){.bo-frame{height:calc(100vh - 120px);min-height:520px}}
+/* ---- Étape 5 : Notre bilan ---- */
+.bl{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.bl-tete{background:var(--bc);color:#fff;padding:22px 26px}
+.bl-tete h2{color:#fff;margin:6px 0 4px;font-size:30px}
+.bl-tete p{margin:0;opacity:.92}
+.bl-tags{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.bl-tags span{background:rgba(255,255,255,.22);border-radius:999px;padding:3px 10px;margin-right:6px}
+.bl-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bl-btns .btn{background:#fff;color:var(--bc);border-color:#fff}
+.bl-btns .btn+.btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.6)}
+.bl-corps{padding:6px 26px 22px}
+.bl-sec{display:flex;gap:12px;align-items:flex-start;border-bottom:2px solid var(--line);padding:18px 0 8px;margin-bottom:12px}
+.bl-sec h3{margin:0;font-size:19px}
+.bl-sec p{margin:2px 0 0;font-size:13px}
+.bl-n{flex:0 0 32px;height:32px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700}
+.bl-vide{text-align:center;color:var(--muted);padding:6px 0 10px}
+.bl-cles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.bl-cle{border:1px solid var(--line);border-left:5px solid var(--bc);border-radius:12px;padding:12px 14px;background:#fffdf9}
+.bl-cle b{display:block;font-size:28px;line-height:1.1;color:var(--bc)}
+.bl-cle span{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.bl-cle small{font-size:11.5px;color:var(--muted)}
+.bl-tab td{vertical-align:middle}
+.bl-in{width:110px;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.bl-att{display:flex;align-items:center;gap:8px;min-width:120px}.bl-att .bar{flex:1}
+.bl-evo{font-weight:700}.bl-evo.up{color:var(--green)}.bl-evo.down{color:var(--coral)}
+.bl-alerte{background:#fdf0e3;border:1px solid #efc9a3;color:#7a3d0b;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px}
+.bl-grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bl-l{font-weight:700;color:var(--ink)}
+.bl-champ textarea{min-height:96px}
+.bl-main{background:var(--teal-soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media (max-width:760px){.bl-cles{grid-template-columns:1fr 1fr}.bl-grille{grid-template-columns:1fr}.bl-tete h2{font-size:24px}.bl-corps{padding:4px 14px 16px}}
 
 /* ===== Mise en forme du Guide « MSP et CPTS à l'écoute » (palette bleu canard, sauge, crème) ===== */
 :root{
@@ -624,7 +655,7 @@ const ETAPES = [
   {id:"auto", n:2, t:"Mon équipe s'auto-évalue", s:"où en sommes-nous ?", c:"#b8862b", ill:"bloc_g-comprendre", intro:"Faire le point ensemble pour savoir où en est l'équipe et par quoi commencer.", subs:[["autoeval","Le formulaire"],["resultat","Nos résultats"]]},
   {id:"outiller", n:3, t:"Mon équipe s'outille", s:"la boîte à outils", c:"#9c4f7c", ill:"bloc_g-ressources", intro:"La boîte à outils du label, pensée pour l'équipe : repères communs, réseau de partenaires, ressources.", subs:[["bo_consult","Boîte à outils"],["bo_ressources","Ressources et outils"],["bo_equipe","Travailler en équipe"],["bo_comprendre","Comprendre"],["bo_label","Le label et la FEMAS"]]},
   {id:"agir", n:4, t:"Mon équipe agit", s:"action, protocole, parcours", c:"#2c6a8f", ill:"bloc_g-equipe", intro:"Une action de santé publique, un protocole pluriprofessionnel ou un parcours coordonné, mis en place et suivi en équipe.", subs:[["choisir","Choisir notre action"],["projet","Fiche projet"],["suivi","Plan d'action et suivi"]]},
-  {id:"bilan", n:5, t:"Mon équipe fait le bilan", s:"indicateurs et retours", c:"#b8631c", ill:"ca_face", intro:"Mesurer ce qui a été fait, en parler ensemble et repérer ce que l'équipe veut ajuster avant de valoriser la démarche.", subs:[["indic","Nos indicateurs"],["fa_bilan","Nos fiches action"],["bilan","Bilan d'équipe"],["reeval","Ré-auto-évaluation"]]},
+  {id:"bilan", n:5, t:"Mon équipe fait le bilan", s:"indicateurs et retours", c:"#b8631c", ill:"ca_face", intro:"Mesurer ce qui a été fait, en parler ensemble et repérer ce que l'équipe veut ajuster avant de valoriser la démarche.", subs:[["bilan","Notre bilan"],["indic","Nos indicateurs"],["reeval","Ré-auto-évaluation"]]},
   {id:"valoriser", n:6, t:"Mon équipe valorise", s:"projet de santé et ACI", c:"#3f7a56", ill:"ca_consultation", intro:"Inscrire la démarche dans le projet de santé, la valoriser dans l'ACI et la partager.", subs:[["ps","Projet de santé"],["aci","ACI"],["partager","Partager"],["synthese","Synthèse"]]}
 ];
 
@@ -14249,6 +14280,118 @@ document.addEventListener("change", ev=>{
   if(ds.conv){ D().conv[ds.conv]=el.checked; save(); rerender(); }
   if(el.id==="fileIn" && el.files[0]){ const r=new FileReader(); r.onload=()=>{ try{ const o=JSON.parse(r.result); const k=o.entry||S.entry||"msp"; S[k]=Object.assign(vide(), o.data||{}); S.entry=k; save(); render(); toast("Saisie reprise"); }catch(e){ toast("Fichier illisible"); } }; r.readAsText(el.files[0]); el.value=""; }
 });
+
+/* ======================= Étape 5 : Notre bilan (inspiré de « Le bilan » Action MSP · Mois sans tabac) ======================= */
+function faActions(){ try{ const o=JSON.parse(localStorage.getItem("ecoute-fiche-action-v1-"+S.entry)||"null"); return (o&&o.actions)||[]; }catch(e){ return []; } }
+const _num=v=>{ const n=parseFloat(String(v==null?"":v).replace(",",".")); return isNaN(n)?null:n; };
+function bilanDonnees(){
+  const e=E(), d=D(), b=d.bilan=d.bilan||{}; b.kpi=b.kpi||{}; const A=faActions(), k=d.kpi||{};
+  const lignes=[];
+  e.kpi.forEach(x=>{ const dep=_num(k[x.id]), auj=_num(b.kpi[x.id]);
+    lignes.push({nom:x.t, prevu:dep==null?"":"départ : "+dep, realise:auj, ratio:null, evo:(dep!=null&&auj!=null)?auj-dep:null, src:"Chiffres clés de l'équipe (étape 2) et bilan", saisie:"bilan.kpi."+x.id, go:"auto|chiffres", type:"kpi"}); });
+  indicateurs().forEach(x=>{ if(!x.nom) return; const c=_num(x.cible), r=_num(x.realise);
+    lignes.push({nom:x.nom+(x.unite?" ("+x.unite+")":""), prevu:c==null?"":c, realise:r, ratio:(c&&r!=null)?r/c:null, src:"Nos indicateurs", go:"bilan|indic", type:"ind"}); });
+  A.forEach((a,i)=>{ const titre=a.titre||a.source||"Action "+(i+1);
+    (a.ind||[]).filter(x=>x.nom).forEach(x=>{ const c=_num(x.prevu), r=_num(x.realise);
+      lignes.push({nom:x.nom, action:titre, prevu:c==null?"":c, realise:r, ratio:(c&&r!=null)?r/c:null, src:"Fiche action « "+titre+" »", fa:i, type:"fa"}); }); });
+  const pres=A.reduce((s,a)=>s+(a.seances||[]).reduce((t,x)=>t+(+x.presents||0),0),0), sea=A.reduce((s,a)=>s+(a.seances||[]).length,0);
+  const ori=A.reduce((s,a)=>s+(+(a.suivi&&a.suivi.orientes)||0),0);
+  const menees=A.filter(a=>(a.etapes||[]).some(x=>x.fait)||(a.seances||[]).length).length + d.plan.filter(x=>x.statut==="Fait").length;
+  const s0=d.initial, s1=score(S.entry,d.reeval), sa=score(S.entry);
+  const ae = s0 ? {dep:s0.pct, auj:s1.rep?s1.pct:null} : (sa.rep?{dep:sa.pct,auj:null}:null);
+  const avecCible=lignes.filter(l=>l.ratio!=null), atteints=avecCible.filter(l=>l.ratio>=1).length;
+  const cles=[
+    {v:menees, l:"action(s) menée(s)", s:"fiches action et plan d'action"},
+    {v:sea, l:"séance(s) ou temps d'action", s:pres?pres+" présence(s)":"fiches action"},
+    {v:ori||_num(b.kpi.kOri)||0, l:S.entry==="cpts"?"orientation(s) via le parcours":"patient(s) orienté(s)", s:"fiches action et chiffres clés"},
+    {v:d.reunions.length, l:"réunion(s) d'équipe", s:"suivi de l'équipe"},
+    {v:avecCible.length?atteints+"/"+avecCible.length:"–", l:"indicateur(s) atteint(s)", s:"objectif chiffré atteint ou dépassé"},
+    {v:ae?(ae.auj!=null?(ae.auj-ae.dep>=0?"+":"")+(ae.auj-ae.dep)+" pts":ae.dep+" %"):"–", l:ae&&ae.auj!=null?"d'auto-évaluation ("+ae.dep+" % → "+ae.auj+" %)":"score d'auto-évaluation", s:ae&&ae.auj!=null?"progression depuis le départ":"à comparer avec la ré-auto-évaluation"}
+  ];
+  const vide=!lignes.some(l=>l.realise!=null)&&!sea&&!menees&&!d.reunions.length;
+  return {lignes, cles, vide, A, ae, b};
+}
+function bilanTermine(b){ return !!(b.reussites&&b.freins&&b.suite); }
+VUES.bilan = ()=>{ const e=E(), d=D(), cp=S.entry==="cpts", B=bilanDonnees(), b=B.b, id=d.ident||{}, et=ETAPES[4];
+  const public_=cp?"au bureau et aux groupes de travail de la CPTS":"à l'équipe de la MSP";
+  const fa=`fiche-action.html?v=${S.entry}`;
+  const t=(k,l,h,ph)=>`<label class="f bl-champ"><span class="bl-l">${l}</span>${h?`<span class="h">${h}</span>`:""}<textarea data-k="bilan.${k}" placeholder="${ph||""}">${esc(b[k])}</textarea></label>`;
+  const pct=l=>l.ratio==null?(l.evo!=null?`<span class="bl-evo ${l.evo>=0?"up":"down"}">${l.evo>=0?"+":""}${l.evo}</span>`:"<span class='muted'>–</span>"):`<div class="bl-att"><div class="bar"><i style="width:${Math.min(100,Math.round(l.ratio*100))}%;background:${l.ratio>=1?"var(--green)":"var(--sun,#e3b04b)"}"></i></div><b>${Math.round(l.ratio*100)} %</b></div>`;
+  const comp=l=>l.type==="kpi"?"":l.type==="fa"?`<a class="btn sm" style="text-decoration:none" href="${fa}#suivre-${l.fa}" target="_blank" rel="noopener">Compléter</a>`:`<button class="btn sm" data-go="${l.go}">Compléter</button>`;
+  const rea=l=>l.type==="kpi"?`<input class="bl-in" type="number" min="0" data-k="${l.saisie}" value="${esc(b.kpi[l.saisie.split(".").pop()])}" placeholder="aujourd'hui">`:(l.realise==null?"<span class='muted'>à venir</span>":`<b>${l.realise}</b>`);
+  return `<section class="bl">
+  <div class="bl-tete" style="--bc:${et.c}">
+    <div class="bl-tags"><span>Bilan</span> À présenter ${public_}</div>
+    <h2>Les résultats de notre démarche</h2>
+    <p>${esc(id.nom||"Notre "+e.structure)} · ${e.label}${b.date?" · bilan du "+new Date(b.date).toLocaleDateString("fr-FR"):""}</p>
+    <div class="bl-btns"><button class="btn" data-act="blImage">⬇ Infographie (image)</button><button class="btn" data-act="blWord">⬇ Télécharger notre bilan (Word)</button></div>
+  </div>
+  <div class="bl-corps">
+    <div class="bl-sec"><span class="bl-n" style="background:${et.c}">1</span><div><h3>Nos chiffres clés</h3><p class="muted">Repris de ce que l'équipe a saisi tout au long de la démarche : fiches action, suivi, indicateurs, auto-évaluation.</p></div></div>
+    ${B.vide?`<p class="bl-vide">Pas encore de chiffres : remplissez l'évaluation de vos actions dans la <a href="${fa}#suivre" target="_blank" rel="noopener">fiche action</a> et vos <a href="#" data-go="bilan|indic">indicateurs</a>.</p>`:""}
+    <div class="bl-cles">${B.cles.map(c=>`<div class="bl-cle" style="--bc:${et.c}"><b>${c.v}</b><span>${c.l}</span><small>${c.s}</small></div>`).join("")}</div>
+
+    <div class="bl-sec"><span class="bl-n" style="background:${et.c}">2</span><div><h3>Le détail, indicateur par indicateur</h3><p class="muted">Un chiffre manque ? « Compléter » vous ramène au bon endroit. Pour les chiffres clés de l'équipe, saisissez directement la valeur d'aujourd'hui.</p></div></div>
+    <div class="tbl-wrap"><table class="bl-tab"><thead><tr><th>Indicateur</th><th>Prévu</th><th>Réalisé</th><th>Atteint</th><th>D'où vient le chiffre</th><th></th></tr></thead><tbody>
+      ${B.lignes.map(l=>`<tr><td><b>${esc(l.nom)}</b>${l.action?`<div class="muted" style="font-size:12px">${esc(l.action)}</div>`:""}</td><td>${l.prevu===""?"<span class='muted'>—</span>":esc(l.prevu)}</td><td>${rea(l)}</td><td>${pct(l)}</td><td class="muted" style="font-size:12px">${esc(l.src)}</td><td>${comp(l)}</td></tr>`).join("")||`<tr><td colspan="6" class="muted">Aucun indicateur pour l'instant.</td></tr>`}
+    </tbody></table></div>
+    <p class="muted" style="font-size:12px">Le prévu vient des cibles fixées par l'équipe (indicateurs, fiches action) ou des chiffres de départ saisis à l'étape 2 ; le réalisé vient de ce que l'équipe a saisi depuis.</p>
+    <div class="actions-row" style="justify-content:flex-start"><button class="btn primary" data-act="blWord">Télécharger notre bilan (Word)</button></div>
+
+    ${bilanTermine(b)?"":`<div class="bl-alerte">⚠️ <b>Notre bilan n'est pas encore terminé.</b> Les chiffres ne suffisent pas : il doit encore être complété par l'analyse de l'équipe, juste en dessous.</div>`}
+
+    <div class="bl-sec"><span class="bl-n" style="background:${et.c}">3</span><div><h3>✍️ À remplir ensemble : ce qui a bien marché, ce qui est à améliorer</h3><p class="muted">À écrire ${cp?"en groupe de travail ou en bureau":"en équipe"}, en 10 minutes, par exemple à la réunion où vous présentez ces résultats. Ces réponses alimentent la synthèse et la valorisation (étape 6).</p></div></div>
+    <div class="bl-grille">
+      ${t("faits","Autres chiffres ou faits marquants","","Ex. : un partenariat créé avec le CMP, une soirée qui a réuni 30 personnes…")}
+      ${t("reussites","👍 Ce qui a bien marché")}
+      ${t("freins","🔧 Ce qui est à améliorer")}
+      ${t("suite","➡️ Et l'an prochain ?","","Ce que l'équipe veut poursuivre, ajuster ou lancer")}
+    </div>
+    <details class="acc" style="margin-top:10px"><summary>Pour aller plus loin : l'impact pour les patients et pour l'équipe</summary><div class="in"><div class="bl-grille">
+      ${t("patients","Ce qui a changé pour les patients","Exemples, retours de patients")}
+      ${t("equipe",cp?"Ce qui a changé pour les professionnels du territoire":"Ce qui a changé pour l'équipe","Pratiques, coordination, confort face aux situations")}
+      ${t("ajustements","Les ajustements décidés")}
+    </div></div></details>
+    <label class="f" style="max-width:280px;margin-top:10px">Date du bilan<input type="date" data-k="bilan.date" value="${esc(b.date)}"></label>
+    <div class="bl-main">✍️ Vous préférez remplir à la main ? Téléchargez le bilan en Word et complétez les rubriques avec l'équipe. <button class="btn sm" data-act="blWord">⬇ Notre bilan (Word)</button></div>
+
+    <div class="bl-sec"><span class="bl-n" style="background:${et.c}">4</span><div><h3>Mesurer notre progression</h3><p class="muted">Refaites l'auto-évaluation en fin de période pour voir le chemin parcouru par ${cp?"la CPTS":"l'équipe"}.</p></div></div>
+    ${B.ae?`<div class="compare"><div><span class="muted">Au départ</span><b>${B.ae.dep} %</b></div><div><span class="muted">Aujourd'hui</span><b>${B.ae.auj!=null?B.ae.auj+" %":"–"}</b></div><div><span class="muted">Progression</span><b>${B.ae.auj!=null?(B.ae.auj-B.ae.dep>=0?"+":"")+(B.ae.auj-B.ae.dep)+" pts":"–"}</b></div></div>`:""}
+    <div class="actions-row" style="justify-content:flex-start"><button class="btn" data-go="bilan|reeval">Faire la ré-auto-évaluation →</button></div>
+  </div></section>`;
+};
+VUES.fa_bilan = VUES.bilan;
+
+function bilanWordHTML(){ const e=E(), d=D(), B=bilanDonnees(), b=B.b, id=d.ident||{}, cp=S.entry==="cpts";
+  const p=x=>esc(x||"").replace(/\n/g,"<br>")||"<i>À compléter</i>";
+  return `<h1>Bilan ${esc(e.label)}</h1><p><b>${esc(id.nom||"Notre "+e.structure)}</b>${id.commune?" · "+esc(id.commune):""}${b.date?" · bilan du "+new Date(b.date).toLocaleDateString("fr-FR"):""}<br>À présenter ${cp?"au bureau et aux groupes de travail de la CPTS":"à l'équipe de la MSP"}.</p>
+  <h2>1. Nos chiffres clés</h2><table border="1" cellpadding="6" style="border-collapse:collapse">${B.cles.map(c=>`<tr><td><b>${c.v}</b></td><td>${esc(c.l)}</td></tr>`).join("")}</table>
+  <h2>2. Le détail, indicateur par indicateur</h2><table border="1" cellpadding="5" style="border-collapse:collapse;width:100%"><tr><th>Indicateur</th><th>Prévu</th><th>Réalisé</th><th>Atteint</th><th>Source</th></tr>
+  ${B.lignes.map(l=>`<tr><td>${esc(l.nom)}${l.action?"<br><small>"+esc(l.action)+"</small>":""}</td><td>${esc(l.prevu)}</td><td>${l.realise==null?"":l.realise}</td><td>${l.ratio!=null?Math.round(l.ratio*100)+" %":l.evo!=null?(l.evo>=0?"+":"")+l.evo:""}</td><td>${esc(l.src)}</td></tr>`).join("")}</table>
+  <h2>3. Notre analyse d'équipe</h2>
+  <h3>Autres chiffres ou faits marquants</h3><p>${p(b.faits)}</p><h3>Ce qui a bien marché</h3><p>${p(b.reussites)}</p><h3>Ce qui est à améliorer</h3><p>${p(b.freins)}</p><h3>Et l'an prochain ?</h3><p>${p(b.suite)}</p>
+  ${b.patients?`<h3>Ce qui a changé pour les patients</h3><p>${p(b.patients)}</p>`:""}${b.equipe?`<h3>Ce qui a changé pour l'équipe</h3><p>${p(b.equipe)}</p>`:""}${b.ajustements?`<h3>Les ajustements décidés</h3><p>${p(b.ajustements)}</p>`:""}
+  ${B.ae?`<h2>4. Notre progression</h2><p>Auto-évaluation au départ : ${B.ae.dep} %${B.ae.auj!=null?" · aujourd'hui : "+B.ae.auj+" % ("+(B.ae.auj-B.ae.dep>=0?"+":"")+(B.ae.auj-B.ae.dep)+" points)":" · ré-auto-évaluation à faire"}.</p>`:""}
+  <p style="color:#777;font-size:9pt">Démarche « ${esc(e.label)} » · FEMAS Hauts-de-France</p>`;
+}
+function bilanWord(){ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt}h1{color:#0b5563;font-size:18pt}h2{color:#b8631c;font-size:13pt;margin-top:16pt}h3{font-size:11pt;color:#0b5563;margin:10pt 0 2pt}th{background:#fbeee2;text-align:left}</style></head><body>${bilanWordHTML()}</body></html>`;
+  dl(new Blob(["﻿",html],{type:"application/msword"}), "Bilan-"+(S.entry==="cpts"?"CPTS":"MSP")+"-a-l-ecoute.doc"); toast("Bilan Word téléchargé"); }
+function bilanImage(){ const e=E(), d=D(), B=bilanDonnees(), b=B.b, id=d.ident||{}, col=ETAPES[4].c;
+  const W=1200, H=760, c=document.createElement("canvas"); c.width=W; c.height=H; const g=c.getContext("2d");
+  const go=()=>{ g.fillStyle="#fffaf2"; g.fillRect(0,0,W,H); g.fillStyle=col; g.fillRect(0,0,W,190);
+    g.fillStyle="#fff"; g.font="700 20px Poppins, Arial"; g.fillText("BILAN · "+e.label.toUpperCase(),60,62);
+    g.font="700 44px Poppins, Arial"; g.fillText("Les résultats de notre démarche",60,120);
+    g.font="500 22px Inter, Arial"; g.fillText((id.nom||"Notre "+e.structure)+(b.date?" · "+new Date(b.date).toLocaleDateString("fr-FR"):""),60,160);
+    if(logo.complete&&logo.naturalWidth){ g.fillStyle="#fff"; g.beginPath(); g.arc(W-115,95,72,0,7); g.fill(); g.drawImage(logo,W-180,30,130,130); }
+    B.cles.forEach((k,i)=>{ const x=60+(i%3)*370, y=230+Math.floor(i/3)*190; g.fillStyle="#fff"; g.strokeStyle="#e5ddd0"; g.lineWidth=2; g.beginPath(); g.roundRect?g.roundRect(x,y,340,165,18):g.rect(x,y,340,165); g.fill(); g.stroke();
+      g.fillStyle=col; g.fillRect(x,y+20,6,125); g.font="700 54px Poppins, Arial"; g.fillText(String(k.v),x+30,y+80);
+      g.fillStyle="#12343a"; g.font="600 20px Inter, Arial"; wrap(k.l,x+30,y+115,290,24); });
+    g.fillStyle="#4f6b6e"; g.font="500 18px Inter, Arial"; g.fillText("Démarche « "+e.label+" » · FEMAS Hauts-de-France",60,H-40);
+    c.toBlob(bl=>{ dl(bl,"Infographie-bilan-"+(S.entry==="cpts"?"CPTS":"MSP")+"-a-l-ecoute.png"); toast("Infographie téléchargée"); }); };
+  function wrap(t,x,y,mw,lh){ const w=t.split(" "); let l=""; w.forEach(m=>{ const s=l?l+" "+m:m; if(g.measureText(s).width>mw&&l){ g.fillText(l,x,y); l=m; y+=lh; } else l=s; }); g.fillText(l,x,y); }
+  const logo=new Image(); logo.onload=go; logo.onerror=go; logo.src=S.entry==="cpts"?ASSETS.LC:ASSETS.LM;
+}
+document.addEventListener("click", ev=>{ const b=ev.target.closest("[data-act]"); if(!b) return; if(b.dataset.act==="blWord"){ ev.preventDefault(); bilanWord(); } if(b.dataset.act==="blImage"){ ev.preventDefault(); bilanImage(); } });
 
 /* Fenêtre d'entrée : MSP ou CPTS, comme dans le Guide */
 function dialogueEntree(){

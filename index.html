@@ -401,7 +401,6 @@ dialog.cible-dialog::backdrop{background:rgba(10,40,44,.55)}
     </div>
   </div>
 </header>
-<div class="urgence"><div class="wrap"><strong>Pour un patient en danger :</strong><span>Urgence vitale : <b>15</b> ou <b>112</b></span><span>Idées suicidaires : <b>3114</b>, 24h/24</span><span>Jeunes 12–25 ans : Fil Santé Jeunes, <b>0 800 235 236</b></span></div></div>
 
 <main class="wrap" id="app"></main>
 <div id="print"></div>
@@ -14037,7 +14036,6 @@ Object.keys(BO).forEach(k=>{ VUES[k]=()=>{ const b=BO[k], src=`outils/boite-a-ou
   return `<div class="card" style="padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
     <div style="flex:1;min-width:240px">${eb(3)}<b style="color:var(--teal);font-size:17px">${b[1]}</b><div class="muted" style="font-size:13px">${b[2]}</div></div>
     <a class="btn primary" style="text-decoration:none" href="${src}" target="_blank" rel="noopener">Ouvrir la boîte à outils ↗</a></div>
-  <p class="note sun" style="margin:0 0 10px;font-size:12px">La boîte à outils ne s'affiche pas ci-dessous ? Utilisez le bouton « Ouvrir la boîte à outils ». Si le site a été ouvert depuis le fichier zip, extrayez d'abord le dossier (clic droit sur le zip › « Extraire tout ») : le site a besoin du dossier « outils ».</p>
   <iframe class="bo-frame" src="${src}" title="${b[1]}"></iframe>`; }; });
 
 /* ======================= Étape 4 : Mon équipe agit ======================= */

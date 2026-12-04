@@ -12,3 +12,9 @@ Les résultats de l'auto-évaluation remontent automatiquement dans le site (ét
 
 
 Important : extraire le zip avant d'ouvrir `index.html` (clic droit › « Extraire tout »). Ouvert directement depuis le zip, le site ne trouve pas ses autres fichiers.
+
+## Potager (MSP) et jardin partagé (CPTS)
+
+Les équipes plantent leurs idées et actions dans `outils/Potager-MSP-a-l-ecoute.html` (MSP) et `outils/Jardin-partage-CPTS-a-l-ecoute.html` (CPTS). Chaque graine part dans le formulaire Jotform « Potager et jardin partagé – contributions » (263375925313359) et apparaît tout de suite chez l'équipe, « en attente de validation ».
+
+Pour publier une graine chez toutes les équipes : ouvrir `outils/valider-graines.html`, ajouter les graines validées, copier le fichier et le coller dans `outils/contributions-potager-jardin.json` sur GitHub.

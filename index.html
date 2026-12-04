@@ -14138,10 +14138,7 @@ VUES.ps = ()=>`<div class="card">${eb(6,"projet de santé")}
     <div class="actions-row"><button class="btn primary" data-act="copyPS">Copier le texte</button></div>
   </div>`;
 const _aci=VUES.aci;
-VUES.aci = ()=>_aci()+`<div class="card"><h3>Texte prêt pour le rapport ACI</h3>
-    <p class="lead">Généré à partir de la convention, de la fiche projet, du plan d'action, des indicateurs et du bilan.</p>
-    <div class="gen">${esc(texteACI())}</div>
-    <div class="actions-row"><button class="btn primary" data-act="copy">Copier le texte</button>${outilCarte("ficheAction").replace('class="tool"','class="btn"').replace(/<span>.*?<\/span>/,"")}</div></div>`;
+VUES.aci = ()=>_aci();
 VUES.partager = ()=>{ const cp=S.entry==="cpts", k=cp?"jardin":"potager", o=OUTILS[k];
   return `<div class="encart" style="background:${cp?"#a85a1f":"var(--sauge)"}"><img src="${cp?ASSETS.LC:ASSETS.LM}" alt="" style="border-radius:50%;background:#fff;padding:3px"><div><b>${o.t}</b>${cp?"Sur le territoire, les professionnels cultivent ensemble un jardin partagé, entre la MSP, la pharmacie, le CMP et les autres structures.":"Dans chaque maison de santé, l'équipe cultive son potager."} Une action menée y fait fleurir une plante, une idée y sème une jeune pousse. Partagez celles de votre équipe et inspirez-vous des autres ${cp?"CPTS":"MSP"} de la région.</div><a class="btn" style="text-decoration:none" href="${o.f}?${new URLSearchParams(Object.assign({nom:D().ident.nom||""}, D().projet.titre?{texte:D().projet.titre,type:"action"}:{})).toString()}" target="_blank" rel="noopener">${cp?"Planter dans le jardin partagé":"Planter dans le potager"} ↗</a></div>
   <div class="card">${eb(6,"partager")}
